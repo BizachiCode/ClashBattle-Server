@@ -1,0 +1,612 @@
+{
+    "seasonAnchorUtc": "2026-03-20T03:00:00Z",
+    "seasonDurationDays": 30,
+    "autoSeasonIdPrefix": "S",
+    "autoSeasonDisplayPrefix": "Season ",
+    "defaultMaxTier": 35,
+    "defaultPassPointsPerTier": 100,
+    "defaultWinPassPoints": 50,
+    "defaultLossPassPoints": 10,
+    "defaultThreeCrownBonusPassPoints": 15,
+    "premiumCurrencyId": "DM",
+    "premiumCost": 500,
+    "keepSeasonHistoryCount": 20,
+    "defaultTierRewards": [
+        {
+            "tier": 1,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 60
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 100
+                }
+            ]
+        },
+        {
+            "tier": 2,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 80
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_knight",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 3,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 60
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ]
+        },
+        {
+            "tier": 4,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 100
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_archer",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 5,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "tier": 6,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 80
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 200
+                }
+            ]
+        },
+        {
+            "tier": 7,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 120
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_barbarian",
+                    "amount": 3
+                }
+            ]
+        },
+        {
+            "tier": 8,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 60
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 200
+                }
+            ]
+        },
+        {
+            "tier": 9,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 100
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_skeleton",
+                    "amount": 4
+                }
+            ]
+        },
+        {
+            "tier": 10,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "tier": 11,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 120
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 250
+                }
+            ]
+        },
+        {
+            "tier": 12,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 80
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_wizard",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 13,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 300
+                }
+            ]
+        },
+        {
+            "tier": 14,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 100
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_hunter",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 15,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "tier": 16,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 120
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 300
+                }
+            ]
+        },
+        {
+            "tier": 17,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 80
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_skeleton_mage",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 18,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 350
+                }
+            ]
+        },
+        {
+            "tier": 19,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 100
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_bees",
+                    "amount": 3
+                }
+            ]
+        },
+        {
+            "tier": 20,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "tier": 21,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 350
+                }
+            ]
+        },
+        {
+            "tier": 22,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 120
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_skeleton_giant",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 23,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 400
+                }
+            ]
+        },
+        {
+            "tier": 24,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 100
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_skeleton_hunter",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 25,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "tier": 26,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 400
+                }
+            ]
+        },
+        {
+            "tier": 27,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 120
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_bandit",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 28,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 200
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 450
+                }
+            ]
+        },
+        {
+            "tier": 29,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_skeleton_army",
+                    "amount": 3
+                }
+            ]
+        },
+        {
+            "tier": 30,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "tier": 31,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 200
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 450
+                }
+            ]
+        },
+        {
+            "tier": 32,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_graveyard",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 33,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 200
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 500
+                }
+            ]
+        },
+        {
+            "tier": 34,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "itemId": "unit_arrow_rain",
+                    "amount": 2
+                }
+            ]
+        },
+        {
+            "tier": 35,
+            "freeTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ],
+            "premiumTrackRewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_epic_1",
+                    "amount": 1
+                }
+            ]
+        }
+    ],
+    "seasonOverrides": []
+}

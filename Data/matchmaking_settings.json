@@ -1,0 +1,8 @@
+{
+    "matchingMode": "SameArena",
+    "allowBotFallback": true,
+    "botFallbackTimeoutSeconds": 5.0,
+    "trophyTolerance": 100,
+    "trophyToleranceExpansionPerSecond": 10.0,
+    "maxQueueTimeSeconds": 60.0
+}

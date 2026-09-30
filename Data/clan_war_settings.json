@@ -1,0 +1,133 @@
+{
+    "warModeId": "clan_war_1v1",
+    "clansPerRace": 5,
+    "trainingDays": 3,
+    "warDays": 4,
+    "warDecksPerDay": 4,
+    "finishLineFame": 10000,
+    "colosseumEveryNthWeek": 4,
+    "warTrophyDeltasByRank": [
+        50,
+        20,
+        0,
+        -10,
+        -20
+    ],
+    "colosseumTrophyMultiplier": 2.0,
+    "warBattleWinFame": 200,
+    "warBattleLossFame": 100,
+    "trainingFameMultiplier": 0.0,
+    "allowJoinDuringWarDays": true,
+    "requireParticipationForRewards": true,
+    "warParticipationCurrencyId": "GO",
+    "warParticipationAmount": 100,
+    "placementRewards": [
+        {
+            "rank": 1,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_epic_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1000
+                }
+            ]
+        },
+        {
+            "rank": 2,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 700
+                }
+            ]
+        },
+        {
+            "rank": 3,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 500
+                }
+            ]
+        },
+        {
+            "rank": 4,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 300
+                }
+            ]
+        },
+        {
+            "rank": 5,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 200
+                }
+            ]
+        }
+    ],
+    "leagues": [
+        {
+            "leagueId": "league_bronze",
+            "displayName": "Bronze",
+            "minWarTrophies": 0,
+            "rewardMultiplier": 1.0
+        },
+        {
+            "leagueId": "league_silver",
+            "displayName": "Silver",
+            "minWarTrophies": 1500,
+            "rewardMultiplier": 1.5
+        },
+        {
+            "leagueId": "league_gold",
+            "displayName": "Gold",
+            "minWarTrophies": 3000,
+            "rewardMultiplier": 2.0
+        },
+        {
+            "leagueId": "league_diamond",
+            "displayName": "Diamond",
+            "minWarTrophies": 6000,
+            "rewardMultiplier": 2.5
+        },
+        {
+            "leagueId": "league_challenger",
+            "displayName": "Challenger",
+            "minWarTrophies": 8500,
+            "rewardMultiplier": 3.0
+        }
+    ]
+}

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ClashBattle – Grid Visualizer</title>
+
+<style>
+/* -----------------------------------------------------------
+   GLOBAL STYLE –  presentation
+----------------------------------------------------------- */
+body {
+    margin: 0;
+    background: #141414;
+    color: #e5e5e5;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin: 0;
+    padding: 22px 30px;
+    background: #0d0d0d;
+    border-bottom: 2px solid #333;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+/* -----------------------------------------------------------
+   MAP CONTAINER CARD
+----------------------------------------------------------- */
+.map-card {
+    margin: 25px auto;
+    width: 92%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    padding: 20px 28px;
+    backdrop-filter: blur(6px);
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.map-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.toggle-btn {
+    padding: 8px 16px;
+    background: linear-gradient(#4e8aff, #1e4acb);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.1s;
+}
+.toggle-btn:hover {
+    transform: scale(1.05);
+}
+.toggle-btn:active {
+    transform: scale(0.97);
+}
+
+/* -----------------------------------------------------------
+   GRID WRAPPER
+----------------------------------------------------------- */
+.grid-section {
+    margin-top: 18px;
+    display: none;
+}
+
+.grid-wrapper {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* -----------------------------------------------------------
+   MAIN GRID
+----------------------------------------------------------- */
+.grid-container {
+    background: #111;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    overflow: auto;
+    max-width: 80vw;
+    max-height: 70vh;
+}
+
+.grid {
+    display: grid;
+    cursor: grab;
+    user-select: none;
+}
+
+.cell {
+    width: 18px;
+    height: 18px;
+    position: relative;
+}
+
+/* Unity Colors */
+.cat-none { background: #333; }
+.cat-blocked { background: #000; }
+.cat-neutral { background: #B3CCFF; }
+
+.cat-a-base { background: #1A7FFF; }
+.cat-b-base { background: #FF4C33; }
+
+.cat-unlock-a-l { background: #1ACC33; }
+.cat-unlock-a-r { background: #FF991A; }
+
+.cat-unlock-b-l { background: #B333FF; }
+.cat-unlock-b-r { background: #FFFF1A; }
+
+.cat-a-tower-p { background: #003FE6; }
+.cat-a-tower-k { background: #0066FF; }
+
+.cat-b-tower-p { background: #CC2626; }
+.cat-b-tower-k { background: #FF4040; }
+
+/* Tower icons */
+.tower-outline {
+    outline: 2px solid #fff;
+}
+.tower-icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 70%;
+    height: 70%;
+    pointer-events: none;
+    image-rendering: pixelated;
+    z-index: 3;
+}
+
+/* -----------------------------------------------------------
+   MINIMAP
+----------------------------------------------------------- */
+.minimap-box {
+    text-align: center;
+}
+.minimap {
+    width: 180px;
+    border-radius: 10px;
+    border: 2px solid #444;
+    image-rendering: pixelated;
+    margin-top: 5px;
+}
+
+/* -----------------------------------------------------------
+   LEGEND
+----------------------------------------------------------- */
+.legend {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 12px 18px;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+.legend-color {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+}
+
+/* -----------------------------------------------------------
+   GLOBAL TOOLTIP (fix for layout shifting)
+----------------------------------------------------------- */
+#tooltip {
+    position: fixed;
+    padding: 6px 10px;
+    background: #000;
+    border: 1px solid #666;
+    font-size: 13px;
+    pointer-events: none;
+    display: none;
+    z-index: 9999;
+    border-radius: 6px;
+}
+
+/* -----------------------------------------------------------
+   FULLSCREEN VIEWER
+----------------------------------------------------------- */
+#fullscreen-view {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+#fullscreen-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    padding: 10px 20px;
+    background: #ff3333;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>ClashBattle – Grid Visualizer</h1>
+
+<div id="root"></div>
+
+<!-- Global tooltip -->
+<div id="tooltip"></div>
+
+<!-- Fullscreen viewer -->
+<div id="fullscreen-view">
+    <button id="fullscreen-close">Close</button>
+    <div id="fullscreen-content"></div>
+</div>
+
+<script>
+const MAPS_PLACEHOLDER = null;
+</script>
+
+<script>
+function renderMaps(maps) {
+    const root = document.getElementById("root");
+    const tooltip = document.getElementById("tooltip");
+
+    const colorMap = {
+        "cat-none": "#333333",
+        "cat-blocked": "#000000",
+        "cat-neutral": "#B3CCFF",
+        "cat-a-base": "#1A7FFF",
+        "cat-b-base": "#FF4C33",
+        "cat-unlock-a-l": "#1ACC33",
+        "cat-unlock-a-r": "#FF991A",
+        "cat-unlock-b-l": "#B333FF",
+        "cat-unlock-b-r": "#FFFF1A",
+        "cat-a-tower-p": "#003FE6",
+        "cat-a-tower-k": "#0066FF",
+        "cat-b-tower-p": "#CC2626",
+        "cat-b-tower-k": "#FF4040",
+    };
+
+    const laneColors = [
+        "#00FFFF",
+        "#FF00FF",
+        "#00FF88",
+        "#FF8800",
+        "#FFFF00",
+        "#FF0088",
+        "#00FF44",
+        "#8888FF"
+    ];
+
+    function maskToLaneIds(mask, laneCount) {
+        const ids = [];
+        const max = Math.max(1, Math.min(16, laneCount | 0));
+        for (let i = 0; i < max; i++) {
+            const bit = (1 << i) >>> 0;
+            if ((mask & bit) !== 0) ids.push(i);
+        }
+        return ids;
+    }
+
+    maps.forEach(map => {
+        const card = document.createElement("div");
+        card.className = "map-card";
+
+        const header = document.createElement("div");
+        header.className = "map-header";
+
+        const leftHeader = document.createElement("div");
+        leftHeader.style.display = "flex";
+        leftHeader.style.flexDirection = "column";
+
+        const title = document.createElement("div");
+        title.className = "map-title";
+        title.textContent = `${map.sceneName} (${map.columns} x ${map.rows})`;
+
+        const errorLine = document.createElement("div");
+        errorLine.style.fontSize = "12px";
+        errorLine.style.marginTop = "6px";
+        errorLine.style.color = "#ff6666";
+        errorLine.textContent = map.laneBuildError ? `Lane build error: ${map.laneBuildError}` : "";
+        errorLine.style.display = map.laneBuildError ? "block" : "none";
+
+        leftHeader.appendChild(title);
+        leftHeader.appendChild(errorLine);
+
+        const toggle = document.createElement("button");
+        toggle.className = "toggle-btn";
+        toggle.textContent = "Show Grid";
+
+        header.appendChild(leftHeader);
+        header.appendChild(toggle);
+
+        card.appendChild(header);
+
+        const section = document.createElement("div");
+        section.className = "grid-section";
+
+        const controlsRow = document.createElement("div");
+        controlsRow.style.display = "flex";
+        controlsRow.style.gap = "12px";
+        controlsRow.style.alignItems = "center";
+        controlsRow.style.marginTop = "12px";
+        controlsRow.style.flexWrap = "wrap";
+
+        let showManualA = true;
+        let showManualB = true;
+        let showPaths = true;
+
+        let selectedLane = "all";
+        const manualLaneCount = map.manualLaneCount || 1;
+
+        const mkCheckbox = (labelText, initial, onChange) => {
+            const wrap = document.createElement("label");
+            wrap.style.display = "flex";
+            wrap.style.alignItems = "center";
+            wrap.style.gap = "6px";
+            wrap.style.fontSize = "12px";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = initial;
+            cb.onchange = () => onChange(cb.checked);
+
+            const txt = document.createElement("span");
+            txt.textContent = labelText;
+
+            wrap.appendChild(cb);
+            wrap.appendChild(txt);
+            return wrap;
+        };
+
+        const laneSelect = document.createElement("select");
+        laneSelect.style.fontSize = "12px";
+        const optAll = document.createElement("option");
+        optAll.value = "all";
+        optAll.textContent = "Lane: All";
+        laneSelect.appendChild(optAll);
+        for (let i = 0; i < manualLaneCount; i++) {
+            const opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = `Lane: ${i}`;
+            laneSelect.appendChild(opt);
+        }
+        laneSelect.value = selectedLane;
+        laneSelect.onchange = () => {
+            selectedLane = laneSelect.value;
+            rebuildOverlays();
+        };
+
+        controlsRow.appendChild(
+            mkCheckbox("Manual Lanes A", showManualA, (v) => { showManualA = v; rebuildOverlays(); })
+        );
+        controlsRow.appendChild(
+            mkCheckbox("Manual Lanes B", showManualB, (v) => { showManualB = v; rebuildOverlays(); })
+        );
+        controlsRow.appendChild(
+            mkCheckbox("Lane Paths (Team1/Team2)", showPaths, (v) => { showPaths = v; rebuildOverlays(); })
+        );
+        controlsRow.appendChild(laneSelect);
+
+        section.appendChild(controlsRow);
+
+        const wrap = document.createElement("div");
+        wrap.className = "grid-wrapper";
+
+        const gridContainer = document.createElement("div");
+        gridContainer.className = "grid-container";
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+        grid.style.gridTemplateColumns = `repeat(${map.columns}, 18px)`;
+        grid.style.gridTemplateRows = `repeat(${map.rows}, 18px)`;
+
+        let dragging = false, lastX = 0, lastY = 0;
+        gridContainer.addEventListener("mousedown", e => {
+            dragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            gridContainer.style.cursor = "grabbing";
+        });
+        window.addEventListener("mouseup", () => dragging = false);
+        window.addEventListener("mousemove", e => {
+            if (!dragging) return;
+            gridContainer.scrollLeft -= (e.clientX - lastX);
+            gridContainer.scrollTop -= (e.clientY - lastY);
+            lastX = e.clientX;
+            lastY = e.clientY;
+        });
+
+        const anchorLookup = new Map();
+        const anchorColors = { Team1: "#00BCD4", Team2: "#FF7F50" };
+        (map.objectiveAnchors || []).forEach(anchor => {
+            const key = `${anchor.x},${anchor.y}`;
+            anchorLookup.set(key, anchor);
+        });
+
+        const cellNodes = [];
+
+        map.cells.forEach(c => {
+            const div = document.createElement("div");
+            div.className = "cell " + c.css;
+
+            const cellIndex = c.y * map.columns + c.x;
+            const laneMaskA = (map.laneMaskA && map.laneMaskA[cellIndex]) ? map.laneMaskA[cellIndex] : 0;
+            const laneMaskB = (map.laneMaskB && map.laneMaskB[cellIndex]) ? map.laneMaskB[cellIndex] : 0;
+
+            div.addEventListener("mousemove", e => {
+                tooltip.style.display = "block";
+                tooltip.style.left = (e.pageX + 12) + "px";
+                tooltip.style.top = (e.pageY + 12) + "px";
+
+                const lanesA = maskToLaneIds(laneMaskA, manualLaneCount);
+                const lanesB = maskToLaneIds(laneMaskB, manualLaneCount);
+
+                tooltip.textContent =
+                    `(${c.x}, ${c.y}) | ${c.type} | ` +
+                    `A=${laneMaskA} [${lanesA.join(",")}] | ` +
+                    `B=${laneMaskB} [${lanesB.join(",")}]`;
+            });
+            div.addEventListener("mouseleave", () => {
+                tooltip.style.display = "none";
+            });
+
+            if (c.isTower) div.classList.add("tower-outline");
+
+            if (c.css.includes("tower")) {
+                const icon = document.createElement("img");
+                icon.className = "tower-icon";
+                icon.src = c.css.includes("-k")
+                    ? "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0ieWVsbG93Ii8+PC9zdmc+"
+                    : "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIwIiBmaWxsPSJwaW5rIi8+PC9zdmc+";
+                div.appendChild(icon);
+            }
+
+            const heatOverlay = document.createElement("div");
+            heatOverlay.style.position = "absolute";
+            heatOverlay.style.inset = "0";
+            heatOverlay.style.backgroundColor = "transparent";
+            heatOverlay.style.pointerEvents = "none";
+            heatOverlay.style.zIndex = "1";
+            div.appendChild(heatOverlay);
+
+            const manualAOverlay = document.createElement("div");
+            manualAOverlay.style.position = "absolute";
+            manualAOverlay.style.inset = "2px";
+            manualAOverlay.style.borderRadius = "4px";
+            manualAOverlay.style.border = "0";
+            manualAOverlay.style.pointerEvents = "none";
+            manualAOverlay.style.zIndex = "2";
+            div.appendChild(manualAOverlay);
+
+            const manualBOverlay = document.createElement("div");
+            manualBOverlay.style.position = "absolute";
+            manualBOverlay.style.inset = "6px";
+            manualBOverlay.style.borderRadius = "4px";
+            manualBOverlay.style.border = "0";
+            manualBOverlay.style.pointerEvents = "none";
+            manualBOverlay.style.zIndex = "2";
+            div.appendChild(manualBOverlay);
+
+            const pathTeam1Overlay = document.createElement("div");
+            pathTeam1Overlay.style.position = "absolute";
+            pathTeam1Overlay.style.inset = "3px";
+            pathTeam1Overlay.style.borderRadius = "4px";
+            pathTeam1Overlay.style.border = "0";
+            pathTeam1Overlay.style.pointerEvents = "none";
+            pathTeam1Overlay.style.zIndex = "3";
+            div.appendChild(pathTeam1Overlay);
+
+            const pathTeam2Overlay = document.createElement("div");
+            pathTeam2Overlay.style.position = "absolute";
+            pathTeam2Overlay.style.inset = "9px";
+            pathTeam2Overlay.style.borderRadius = "4px";
+            pathTeam2Overlay.style.border = "0";
+            pathTeam2Overlay.style.pointerEvents = "none";
+            pathTeam2Overlay.style.zIndex = "3";
+            div.appendChild(pathTeam2Overlay);
+
+            const anchorKey = `${c.x},${c.y}`;
+            const anchor = anchorLookup.get(anchorKey);
+            if (anchor) {
+                const anchorOverlay = document.createElement("div");
+                anchorOverlay.style.position = "absolute";
+                anchorOverlay.style.inset = "6px";
+                anchorOverlay.style.borderRadius = "50%";
+                anchorOverlay.style.border = "2px solid #fff";
+                anchorOverlay.style.backgroundColor = anchorColors[anchor.team] || "#FFD700";
+                anchorOverlay.style.pointerEvents = "none";
+                anchorOverlay.style.zIndex = "4";
+                anchorOverlay.title = `${anchor.team} ${anchor.kind}`;
+                div.appendChild(anchorOverlay);
+            }
+
+            grid.appendChild(div);
+
+            cellNodes.push({
+                cellIndex,
+                x: c.x,
+                y: c.y,
+                laneMaskA,
+                laneMaskB,
+                manualAOverlay,
+                manualBOverlay,
+                pathTeam1Overlay,
+                pathTeam2Overlay,
+                heatOverlay
+            });
+        });
+
+        gridContainer.appendChild(grid);
+        wrap.appendChild(gridContainer);
+
+        const miniBox = document.createElement("div");
+        miniBox.className = "minimap-box";
+
+        const mini = document.createElement("canvas");
+        mini.className = "minimap";
+        mini.width = map.columns;
+        mini.height = map.rows;
+
+        const ctx = mini.getContext("2d");
+        map.cells.forEach(c => {
+            ctx.fillStyle = colorMap[c.css];
+            ctx.fillRect(c.x, c.y, 1, 1);
+        });
+
+        miniBox.appendChild(mini);
+        wrap.appendChild(miniBox);
+
+        section.appendChild(wrap);
+
+        function buildPathLookup(teamKey) {
+            const set = new Set();
+            if (!Array.isArray(map.lanes)) return set;
+            map.lanes.forEach((lane) => {
+                const path = teamKey === "team1" ? lane.team1Path : lane.team2Path;
+                if (!Array.isArray(path)) return;
+                path.forEach(pt => set.add(`${pt.x},${pt.y}|${lane.laneId}`));
+            });
+            return set;
+        }
+
+        const pathLookupTeam1 = buildPathLookup("team1");
+        const pathLookupTeam2 = buildPathLookup("team2");
+
+        function rebuildOverlays() {
+            const filterLaneId = selectedLane === "all" ? null : Number(selectedLane);
+
+            cellNodes.forEach(n => {
+                n.manualAOverlay.style.border = "0";
+                n.manualBOverlay.style.border = "0";
+                n.pathTeam1Overlay.style.border = "0";
+                n.pathTeam2Overlay.style.border = "0";
+
+                if (showManualA) {
+                    const ids = maskToLaneIds(n.laneMaskA, manualLaneCount);
+                    const hit = filterLaneId === null ? (ids.length > 0 ? ids[0] : null) : (ids.includes(filterLaneId) ? filterLaneId : null);
+                    if (hit !== null) {
+                        const color = laneColors[hit % laneColors.length];
+                        n.manualAOverlay.style.border = `2px solid ${color}`;
+                    }
+                }
+
+                if (showManualB) {
+                    const ids = maskToLaneIds(n.laneMaskB, manualLaneCount);
+                    const hit = filterLaneId === null ? (ids.length > 0 ? ids[0] : null) : (ids.includes(filterLaneId) ? filterLaneId : null);
+                    if (hit !== null) {
+                        const color = laneColors[hit % laneColors.length];
+                        n.manualBOverlay.style.border = `2px solid ${color}`;
+                    }
+                }
+
+                if (showPaths && Array.isArray(map.lanes)) {
+                    map.lanes.forEach(lane => {
+                        if (filterLaneId !== null && lane.laneId !== filterLaneId) return;
+
+                        const key = `${n.x},${n.y}|${lane.laneId}`;
+                        const color = laneColors[lane.laneId % laneColors.length];
+
+                        if (pathLookupTeam1.has(key)) {
+                            n.pathTeam1Overlay.style.border = `2px solid ${color}`;
+                        }
+                        if (pathLookupTeam2.has(key)) {
+                            n.pathTeam2Overlay.style.border = `2px solid ${color}`;
+                        }
+                    });
+                }
+            });
+        }
+
+        rebuildOverlays();
+
+        toggle.onclick = () => {
+            const isVisible = section.style.display === "block";
+            section.style.display = isVisible ? "none" : "block";
+            toggle.textContent = isVisible ? "Show Grid" : "Hide Grid";
+        };
+
+        card.appendChild(section);
+        root.appendChild(card);
+    });
+}
+
+renderMaps(MAPS_PLACEHOLDER);
+</script>
+
+</body>
+</html>

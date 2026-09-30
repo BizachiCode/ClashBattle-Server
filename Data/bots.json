@@ -1,0 +1,246 @@
+{
+    "arenas": [
+        {
+            "arenaId": "arena_1",
+            "minTrophies": 0,
+            "maxTrophies": 299,
+            "bots": [
+                {
+                    "nickname": "x_Joseph",
+                    "personality": "Balanced",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_knight",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_archer",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_giant",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_bees",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_hunter",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_army",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "nickname": "Arnoldz",
+                    "personality": "Aggressive",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_knight",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_archer",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_giant",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_bees",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_hunter",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_army",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "nickname": "King_Clash",
+                    "personality": "Defensive",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_knight",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_archer",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_giant",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_bees",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_hunter",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_army",
+                            "level": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "arenaId": "arena_2",
+            "minTrophies": 300,
+            "maxTrophies": 600,
+            "bots": [
+                {
+                    "nickname": "x_Joseph",
+                    "personality": "Balanced",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_knight",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_archer",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_giant",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_bees",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_hunter",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_army",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "nickname": "Arnoldz",
+                    "personality": "Aggressive",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_knight",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_archer",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_giant",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_bees",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_hunter",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_army",
+                            "level": 1
+                        }
+                    ]
+                },
+                {
+                    "nickname": "King_Clash",
+                    "personality": "Defensive",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_knight",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_archer",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_giant",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_bees",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_hunter",
+                            "level": 1
+                        },
+                        {
+                            "unitId": "unit_skeleton_army",
+                            "level": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

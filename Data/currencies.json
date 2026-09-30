@@ -1,0 +1,12 @@
+{
+    "currencies": [
+        {
+            "id": "DM",
+            "name": "Diamond"
+        },
+        {
+            "id": "GO",
+            "name": "Gold"
+        }
+    ]
+}

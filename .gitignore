@@ -1,0 +1,17 @@
+# Node
+node_modules
+
+# Build
+build
+
+# Colyseus
+.colyseus-cloud.json
+.devmode.json
+
+# Unity
+*.meta
+
+# Environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example

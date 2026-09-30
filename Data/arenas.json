@@ -1,0 +1,52 @@
+{
+    "arenas": [
+        {
+            "arenaId": "arena_1",
+            "displayName": "Meadow Stadium",
+            "trophiesRequired": 0,
+            "mapName": "Arena_1",
+            "loadAdditively": false,
+            "levels": [
+                {
+                    "levelIndex": 0,
+                    "minTrophies": 0,
+                    "maxTrophies": 99
+                },
+                {
+                    "levelIndex": 1,
+                    "minTrophies": 100,
+                    "maxTrophies": 199
+                },
+                {
+                    "levelIndex": 2,
+                    "minTrophies": 200,
+                    "maxTrophies": 299
+                }
+            ]
+        },
+        {
+            "arenaId": "arena_2",
+            "displayName": "Jungle Stadium",
+            "trophiesRequired": 300,
+            "mapName": "Arena_2",
+            "loadAdditively": false,
+            "levels": [
+                {
+                    "levelIndex": 0,
+                    "minTrophies": 300,
+                    "maxTrophies": 399
+                },
+                {
+                    "levelIndex": 1,
+                    "minTrophies": 400,
+                    "maxTrophies": 499
+                },
+                {
+                    "levelIndex": 2,
+                    "minTrophies": 500,
+                    "maxTrophies": 599
+                }
+            ]
+        }
+    ]
+}

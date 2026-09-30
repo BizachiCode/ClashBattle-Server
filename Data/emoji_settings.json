@@ -1,0 +1,86 @@
+{
+    "battleLoadoutSize": 4,
+    "battleSendCooldownSeconds": 1.5,
+    "emojis": [
+        {
+            "emojiId": "emoji_1",
+            "displayName": "Skull laugh",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 0,
+            "isAnimated": true,
+            "frameCount": 8,
+            "animationFps": 8.0
+        },
+        {
+            "emojiId": "emoji_2",
+            "displayName": "Crybaby",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 1,
+            "isAnimated": true,
+            "frameCount": 10,
+            "animationFps": 5.0
+        },
+        {
+            "emojiId": "emoji_3",
+            "displayName": "For you",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 2,
+            "isAnimated": true,
+            "frameCount": 8,
+            "animationFps": 8.0
+        },
+        {
+            "emojiId": "emoji_4",
+            "displayName": "Bee Smile",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 3,
+            "isAnimated": true,
+            "frameCount": 8,
+            "animationFps": 6.0
+        },
+        {
+            "emojiId": "emoji_5",
+            "displayName": "Kiss",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 4,
+            "isAnimated": true,
+            "frameCount": 8,
+            "animationFps": 3.0
+        },
+        {
+            "emojiId": "emoji_6",
+            "displayName": "Rage",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 5,
+            "isAnimated": true,
+            "frameCount": 8,
+            "animationFps": 6.0
+        },
+        {
+            "emojiId": "emoji_7",
+            "displayName": "Cute Rage",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 6,
+            "isAnimated": true,
+            "frameCount": 8,
+            "animationFps": 6.0
+        },
+        {
+            "emojiId": "emoji_8",
+            "displayName": "In Love",
+            "allowInClanChat": true,
+            "allowInBattle": true,
+            "sortOrder": 7,
+            "isAnimated": true,
+            "frameCount": 8,
+            "animationFps": 6.0
+        }
+    ]
+}

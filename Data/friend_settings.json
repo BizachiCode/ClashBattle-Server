@@ -1,0 +1,5 @@
+{
+    "maxFriends": 100,
+    "maxPendingOutgoing": 50,
+    "challengeTtlSeconds": 60
+}

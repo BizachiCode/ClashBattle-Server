@@ -1,0 +1,112 @@
+{
+    "products": [
+        {
+            "productId": "com.bizachi.clash.gems_80",
+            "label": "shop_pack_gems_1",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 80
+                }
+            ]
+        },
+        {
+            "productId": "com.bizachi.clash.gems_500",
+            "label": "shop_pack_gems_2",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 500
+                }
+            ]
+        },
+        {
+            "productId": "com.bizachi.clash.gems_1200",
+            "label": "shop_pack_gems_3",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 1200
+                }
+            ]
+        },
+        {
+            "productId": "com.bizachi.clash.gems_2500",
+            "label": "shop_pack_gems_4",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 2500
+                }
+            ]
+        },
+        {
+            "productId": "com.bizachi.clash.gems_6500",
+            "label": "shop_pack_gems_5",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 6500
+                }
+            ]
+        },
+        {
+            "productId": "com.bizachi.clash.gems_14000",
+            "label": "shop_pack_gems_6",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 14000
+                }
+            ]
+        },
+        {
+            "productId": "com.bizachi.clash.starter_pack",
+            "label": "Starter Pack",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 250
+                },
+                {
+                    "type": "currency",
+                    "id": "GO",
+                    "amount": 5000
+                },
+                {
+                    "type": "lootbox",
+                    "id": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "productId": "com.bizachi.clash.arena_pack",
+            "label": "Arena Pack",
+            "rewards": [
+                {
+                    "type": "currency",
+                    "id": "DM",
+                    "amount": 1000
+                },
+                {
+                    "type": "currency",
+                    "id": "GO",
+                    "amount": 20000
+                },
+                {
+                    "type": "lootbox",
+                    "id": "chest_epic_1",
+                    "amount": 2
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,578 @@
+{
+    "clientVersion": "0.1.0",
+    "sections": [
+        {
+            "sectionId": "daily_shop",
+            "titleKey": "shop_section_daily",
+            "order": 0,
+            "isDailyCardRotationSection": true,
+            "cardRotation": {
+                "maxDailyCardSlots": 6,
+                "useRarityDistribution": true,
+                "rarityWeights": [
+                    {
+                        "rarity": "Common",
+                        "weight": 55,
+                        "weekendWeight": 45,
+                        "minArenaId": ""
+                    },
+                    {
+                        "rarity": "Rare",
+                        "weight": 30,
+                        "weekendWeight": 32,
+                        "minArenaId": ""
+                    },
+                    {
+                        "rarity": "Epic",
+                        "weight": 13,
+                        "weekendWeight": 18,
+                        "minArenaId": ""
+                    },
+                    {
+                        "rarity": "Legendary",
+                        "weight": 2,
+                        "weekendWeight": 5,
+                        "minArenaId": ""
+                    }
+                ],
+                "firstSlotFree": true,
+                "firstSlotRarities": [
+                    "Common",
+                    "Rare"
+                ],
+                "candidateOffers": [
+                    {
+                        "unitId": "unit_archer",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_arrow_rain",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_bees",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_fireball",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_graveyard",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_knight",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_log",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_skeleton",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_zap",
+                        "rarity": "Common",
+                        "minCopies": 10,
+                        "maxCopies": 40,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 10,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_barbarian",
+                        "rarity": "Rare",
+                        "minCopies": 3,
+                        "maxCopies": 10,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 100,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_hunter",
+                        "rarity": "Rare",
+                        "minCopies": 3,
+                        "maxCopies": 10,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 100,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_skeleton_giant",
+                        "rarity": "Rare",
+                        "minCopies": 3,
+                        "maxCopies": 10,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 100,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_skeleton_hunter",
+                        "rarity": "Rare",
+                        "minCopies": 3,
+                        "maxCopies": 10,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 100,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_skeleton_army",
+                        "rarity": "Epic",
+                        "minCopies": 1,
+                        "maxCopies": 3,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 1000,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_skeleton_mage",
+                        "rarity": "Epic",
+                        "minCopies": 1,
+                        "maxCopies": 3,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 1000,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_bandit",
+                        "rarity": "Legendary",
+                        "minCopies": 1,
+                        "maxCopies": 1,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 20000,
+                            "realMoneyProductId": ""
+                        }
+                    },
+                    {
+                        "unitId": "unit_wizard",
+                        "rarity": "Legendary",
+                        "minCopies": 1,
+                        "maxCopies": 1,
+                        "purchaseLimit": 1,
+                        "minPlayerLevel": 0,
+                        "maxPlayerLevel": 0,
+                        "minArenaId": "",
+                        "maxArenaId": "",
+                        "weight": 1,
+                        "displayNameKey": "",
+                        "price": {
+                            "priceType": "SoftCurrency",
+                            "currencyId": "GO",
+                            "amount": 20000,
+                            "realMoneyProductId": ""
+                        }
+                    }
+                ]
+            },
+            "fixedCardOffers": [],
+            "lootboxOffers": [],
+            "currencyOffers": []
+        },
+        {
+            "sectionId": "lootbox_shop",
+            "titleKey": "shop_section_chests",
+            "order": 1,
+            "isDailyCardRotationSection": false,
+            "cardRotation": {
+                "maxDailyCardSlots": 0,
+                "useRarityDistribution": false,
+                "rarityWeights": [],
+                "firstSlotFree": false,
+                "firstSlotRarities": [],
+                "candidateOffers": []
+            },
+            "fixedCardOffers": [],
+            "lootboxOffers": [
+                {
+                    "lootboxId": "chest_wooden_1",
+                    "quantity": 1,
+                    "purchaseLimit": 0,
+                    "minArenaId": "",
+                    "maxArenaId": "",
+                    "displayNameKey": "",
+                    "price": {
+                        "priceType": "PremiumCurrency",
+                        "currencyId": "DM",
+                        "amount": 80,
+                        "realMoneyProductId": ""
+                    }
+                },
+                {
+                    "lootboxId": "chest_royal_1",
+                    "quantity": 1,
+                    "purchaseLimit": 3,
+                    "minArenaId": "",
+                    "maxArenaId": "",
+                    "displayNameKey": "",
+                    "price": {
+                        "priceType": "PremiumCurrency",
+                        "currencyId": "DM",
+                        "amount": 400,
+                        "realMoneyProductId": ""
+                    }
+                },
+                {
+                    "lootboxId": "chest_epic_1",
+                    "quantity": 1,
+                    "purchaseLimit": 1,
+                    "minArenaId": "",
+                    "maxArenaId": "",
+                    "displayNameKey": "",
+                    "price": {
+                        "priceType": "PremiumCurrency",
+                        "currencyId": "DM",
+                        "amount": 1000,
+                        "realMoneyProductId": ""
+                    }
+                }
+            ],
+            "currencyOffers": []
+        },
+        {
+            "sectionId": "gold_shop",
+            "titleKey": "shop_section_gold",
+            "order": 2,
+            "isDailyCardRotationSection": false,
+            "cardRotation": {
+                "maxDailyCardSlots": 0,
+                "useRarityDistribution": false,
+                "rarityWeights": [],
+                "firstSlotFree": false,
+                "firstSlotRarities": [],
+                "candidateOffers": []
+            },
+            "fixedCardOffers": [],
+            "lootboxOffers": [],
+            "currencyOffers": [
+                {
+                    "currencyId": "GO",
+                    "amount": 1000,
+                    "displayNameKey": "shop_pack_gold_1",
+                    "uiBadgeKey": "",
+                    "price": {
+                        "priceType": "PremiumCurrency",
+                        "currencyId": "DM",
+                        "amount": 60,
+                        "realMoneyProductId": ""
+                    }
+                },
+                {
+                    "currencyId": "GO",
+                    "amount": 10000,
+                    "displayNameKey": "shop_pack_gold_2",
+                    "uiBadgeKey": "shop_badge_popular",
+                    "price": {
+                        "priceType": "PremiumCurrency",
+                        "currencyId": "DM",
+                        "amount": 500,
+                        "realMoneyProductId": ""
+                    }
+                },
+                {
+                    "currencyId": "GO",
+                    "amount": 50000,
+                    "displayNameKey": "shop_pack_gold_3",
+                    "uiBadgeKey": "shop_badge_best_value",
+                    "price": {
+                        "priceType": "PremiumCurrency",
+                        "currencyId": "DM",
+                        "amount": 2250,
+                        "realMoneyProductId": ""
+                    }
+                }
+            ]
+        },
+        {
+            "sectionId": "gems_shop",
+            "titleKey": "shop_section_gems",
+            "order": 3,
+            "isDailyCardRotationSection": false,
+            "cardRotation": {
+                "maxDailyCardSlots": 0,
+                "useRarityDistribution": false,
+                "rarityWeights": [],
+                "firstSlotFree": false,
+                "firstSlotRarities": [],
+                "candidateOffers": []
+            },
+            "fixedCardOffers": [],
+            "lootboxOffers": [],
+            "currencyOffers": [
+                {
+                    "currencyId": "DM",
+                    "amount": 80,
+                    "displayNameKey": "shop_pack_gems_1",
+                    "uiBadgeKey": "",
+                    "price": {
+                        "priceType": "RealMoney",
+                        "currencyId": "USD",
+                        "amount": 99,
+                        "realMoneyProductId": "com.bizachi.clash.gems_80"
+                    }
+                },
+                {
+                    "currencyId": "DM",
+                    "amount": 500,
+                    "displayNameKey": "shop_pack_gems_2",
+                    "uiBadgeKey": "shop_badge_popular",
+                    "price": {
+                        "priceType": "RealMoney",
+                        "currencyId": "USD",
+                        "amount": 499,
+                        "realMoneyProductId": "com.bizachi.clash.gems_500"
+                    }
+                },
+                {
+                    "currencyId": "DM",
+                    "amount": 1200,
+                    "displayNameKey": "shop_pack_gems_3",
+                    "uiBadgeKey": "",
+                    "price": {
+                        "priceType": "RealMoney",
+                        "currencyId": "USD",
+                        "amount": 999,
+                        "realMoneyProductId": "com.bizachi.clash.gems_1200"
+                    }
+                },
+                {
+                    "currencyId": "DM",
+                    "amount": 2500,
+                    "displayNameKey": "shop_pack_gems_4",
+                    "uiBadgeKey": "",
+                    "price": {
+                        "priceType": "RealMoney",
+                        "currencyId": "USD",
+                        "amount": 1999,
+                        "realMoneyProductId": "com.bizachi.clash.gems_2500"
+                    }
+                },
+                {
+                    "currencyId": "DM",
+                    "amount": 6500,
+                    "displayNameKey": "shop_pack_gems_5",
+                    "uiBadgeKey": "",
+                    "price": {
+                        "priceType": "RealMoney",
+                        "currencyId": "USD",
+                        "amount": 4999,
+                        "realMoneyProductId": "com.bizachi.clash.gems_6500"
+                    }
+                },
+                {
+                    "currencyId": "DM",
+                    "amount": 14000,
+                    "displayNameKey": "shop_pack_gems_6",
+                    "uiBadgeKey": "shop_badge_best_value",
+                    "price": {
+                        "priceType": "RealMoney",
+                        "currencyId": "USD",
+                        "amount": 9999,
+                        "realMoneyProductId": "com.bizachi.clash.gems_14000"
+                    }
+                }
+            ]
+        }
+    ]
+}

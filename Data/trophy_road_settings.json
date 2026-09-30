@@ -1,0 +1,396 @@
+{
+    "resetWithSeason": true,
+    "seasonResetAboveTrophies": 4000,
+    "seasonResetKeepRatio": 0.5,
+    "milestones": [
+        {
+            "milestoneId": "tr_0",
+            "trophiesRequired": 0,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 100
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_50",
+            "trophiesRequired": 50,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 150
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_100",
+            "trophiesRequired": 100,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 200
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_200",
+            "trophiesRequired": 200,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_300",
+            "trophiesRequired": 300,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 250
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_400",
+            "trophiesRequired": 400,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 300
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_500",
+            "trophiesRequired": 500,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_600",
+            "trophiesRequired": 600,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 350
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_700",
+            "trophiesRequired": 700,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 400
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_800",
+            "trophiesRequired": 800,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 450
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1000",
+            "trophiesRequired": 1000,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1100",
+            "trophiesRequired": 1100,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 500
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1200",
+            "trophiesRequired": 1200,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 500
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1300",
+            "trophiesRequired": 1300,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 600
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1400",
+            "trophiesRequired": 1400,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 600
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1500",
+            "trophiesRequired": 1500,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_wooden_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1600",
+            "trophiesRequired": 1600,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 700
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_1800",
+            "trophiesRequired": 1800,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 800
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_2000",
+            "trophiesRequired": 2000,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_2200",
+            "trophiesRequired": 2200,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 800
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_2400",
+            "trophiesRequired": 2400,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1000
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_2600",
+            "trophiesRequired": 2600,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1000
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_2800",
+            "trophiesRequired": 2800,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1200
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_3000",
+            "trophiesRequired": 3000,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_royal_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1200
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_3200",
+            "trophiesRequired": 3200,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1500
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_3400",
+            "trophiesRequired": 3400,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1500
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_3600",
+            "trophiesRequired": 3600,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1800
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_3800",
+            "trophiesRequired": 3800,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 1800
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_4000",
+            "trophiesRequired": 4000,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_epic_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 2000
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_4200",
+            "trophiesRequired": 4200,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 2000
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_4400",
+            "trophiesRequired": 4400,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 2500
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_4600",
+            "trophiesRequired": 4600,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 2500
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_4800",
+            "trophiesRequired": 4800,
+            "rewards": [
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 3000
+                }
+            ]
+        },
+        {
+            "milestoneId": "tr_5000",
+            "trophiesRequired": 5000,
+            "rewards": [
+                {
+                    "rewardType": "Lootbox",
+                    "itemId": "chest_epic_1",
+                    "amount": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "itemId": "GO",
+                    "amount": 3000
+                }
+            ]
+        }
+    ]
+}

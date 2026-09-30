@@ -1,0 +1,13 @@
+{
+    "defaultGoldPerWin": 20,
+    "defaultDailyLimit": 20,
+    "currencyId": "GO",
+    "dailyResetHourUtc": 0,
+    "arenaOverrides": [
+        {
+            "arenaId": "arena_2",
+            "goldPerWin": 30,
+            "dailyLimit": 20
+        }
+    ]
+}

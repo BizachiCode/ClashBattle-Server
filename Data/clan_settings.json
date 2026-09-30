@@ -1,0 +1,60 @@
+{
+    "maxMembers": 50,
+    "minNameLength": 3,
+    "maxNameLength": 32,
+    "minTagLength": 3,
+    "maxTagLength": 10,
+    "maxDescriptionLength": 256,
+    "maxChatMessageLength": 200,
+    "minTrophiesToCreate": 0,
+    "rejoinCooldownSeconds": 3600,
+    "maxPendingRequestsPerPlayer": 1,
+    "donationRequestCooldownSeconds": 28800,
+    "maxDonationsPerPeriod": 10,
+    "donationPeriodSeconds": 86400,
+    "donationGoldReward": 10,
+    "donationExpReward": 10,
+    "donationContributionReward": 1,
+    "donationRewardCurrencyId": "GO",
+    "arenaDonationConfigs": [
+        {
+            "arenaId": "arena_1",
+            "requestableCardCount": 5
+        }
+    ],
+    "availableBadges": [
+        {
+            "badgeId": "clan_badge_1",
+            "displayName": "Badge 1",
+            "iconIndex": 0
+        },
+        {
+            "badgeId": "clan_badge_2",
+            "displayName": "Badge 2",
+            "iconIndex": 1
+        },
+        {
+            "badgeId": "clan_badge_3",
+            "displayName": "Badge 3",
+            "iconIndex": 2
+        },
+        {
+            "badgeId": "clan_badge_4",
+            "displayName": "Badge 4",
+            "iconIndex": 3
+        },
+        {
+            "badgeId": "clan_badge_5",
+            "displayName": "Badge 5",
+            "iconIndex": 4
+        },
+        {
+            "badgeId": "clan_badge_6",
+            "displayName": "Badge 6",
+            "iconIndex": 5
+        }
+    ],
+    "availableRegions": [
+        "Global"
+    ]
+}

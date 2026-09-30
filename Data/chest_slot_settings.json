@@ -1,0 +1,20 @@
+{
+    "dailyChestLimit": 3,
+    "chestTypes": [
+        {
+            "chestId": "chest_royal_1",
+            "displayName": "Royal Chest",
+            "lootboxId": "chest_royal_1"
+        },
+        {
+            "chestId": "chest_wooden_1",
+            "displayName": "Wood Chest",
+            "lootboxId": "chest_wooden_1"
+        }
+    ],
+    "chestCycle": [
+        "chest_wooden_1",
+        "chest_wooden_1",
+        "chest_royal_1"
+    ]
+}

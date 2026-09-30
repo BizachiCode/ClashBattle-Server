@@ -1,0 +1,543 @@
+{
+    "lootboxes": [
+        {
+            "lootboxId": "chest_wooden_1",
+            "displayNameKey": "chest_wooden_1",
+            "tier": "Wooden",
+            "minRolls": 3,
+            "maxRolls": 4,
+            "rewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_archer",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_arrow_rain",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bees",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_cannon",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_fireball",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_graveyard",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_knight",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_log",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_tesla",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_zap",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_barbarian",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_elixir_collector",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_hunter",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_inferno_tower",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_giant",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_hunter",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_mage",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 1,
+                    "weight": 1
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_army",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 1,
+                    "weight": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "unitId": "",
+                    "currencyId": "GO",
+                    "minAmount": 100,
+                    "maxAmount": 300,
+                    "weight": 25
+                }
+            ]
+        },
+        {
+            "lootboxId": "chest_royal_1",
+            "displayNameKey": "chest_royal_1",
+            "tier": "Rare",
+            "minRolls": 4,
+            "maxRolls": 6,
+            "rewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_archer",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_arrow_rain",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bees",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_cannon",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_fireball",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_graveyard",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_knight",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_log",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_tesla",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_zap",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_barbarian",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 8,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_elixir_collector",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 8,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_hunter",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 8,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_inferno_tower",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 8,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_giant",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 8,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_hunter",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 8,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_mage",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 2
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_army",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 3,
+                    "weight": 2
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bandit",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 1,
+                    "weight": 1
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_wizard",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 1,
+                    "weight": 1
+                },
+                {
+                    "rewardType": "Currency",
+                    "unitId": "",
+                    "currencyId": "GO",
+                    "minAmount": 300,
+                    "maxAmount": 800,
+                    "weight": 30
+                }
+            ]
+        },
+        {
+            "lootboxId": "chest_epic_1",
+            "displayNameKey": "chest_epic_1",
+            "tier": "Epic",
+            "minRolls": 6,
+            "maxRolls": 8,
+            "rewards": [
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_archer",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_arrow_rain",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bees",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_cannon",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_fireball",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_graveyard",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_knight",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_log",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_tesla",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_zap",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_barbarian",
+                    "currencyId": "",
+                    "minAmount": 6,
+                    "maxAmount": 15,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_elixir_collector",
+                    "currencyId": "",
+                    "minAmount": 6,
+                    "maxAmount": 15,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_hunter",
+                    "currencyId": "",
+                    "minAmount": 6,
+                    "maxAmount": 15,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_inferno_tower",
+                    "currencyId": "",
+                    "minAmount": 6,
+                    "maxAmount": 15,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_giant",
+                    "currencyId": "",
+                    "minAmount": 6,
+                    "maxAmount": 15,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_hunter",
+                    "currencyId": "",
+                    "minAmount": 6,
+                    "maxAmount": 15,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_mage",
+                    "currencyId": "",
+                    "minAmount": 2,
+                    "maxAmount": 6,
+                    "weight": 12
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_skeleton_army",
+                    "currencyId": "",
+                    "minAmount": 2,
+                    "maxAmount": 6,
+                    "weight": 12
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bandit",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 1,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_wizard",
+                    "currencyId": "",
+                    "minAmount": 1,
+                    "maxAmount": 1,
+                    "weight": 4
+                },
+                {
+                    "rewardType": "Currency",
+                    "unitId": "",
+                    "currencyId": "GO",
+                    "minAmount": 1000,
+                    "maxAmount": 2500,
+                    "weight": 20
+                }
+            ]
+        }
+    ]
+}
