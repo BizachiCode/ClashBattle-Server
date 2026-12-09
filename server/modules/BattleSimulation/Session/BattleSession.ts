@@ -20,6 +20,7 @@ import { ReplayCapture } from "../../Replay/ReplayCapture.js";
 import { parseAbilityStats } from "../Abilities/AbilityConfigParser.js";
 import { parseBuildingRules } from "../Buildings/BuildingConfigParser.js";
 import { BuildingPlacementRules } from "../Buildings/BuildingPlacementRules.js";
+import { DeployAnywherePlacement } from "../Navigation/DeployAnywherePlacement.js";
 import { CrownRules } from "../Towers/CrownRules.js";
 import { ResultCrown } from "../Towers/ResultCrown.js";
 import { resolveBattleTuning } from "./BattleTuning.js";
@@ -732,7 +733,7 @@ export class BattleSession {
     if (isSpell) {
       this.validateInsideGridBounds(cellX, cellY);
     } else {
-      this.validatePlacement(team, cellX, cellY);
+      this.validatePlacement(team, cellX, cellY, DeployAnywherePlacement.appliesTo(def));
       this.validateBuildingFootprint(def, team, cellX, cellY);
     }
 
@@ -783,7 +784,13 @@ export class BattleSession {
     const spawnedUnits: NonNullable<ReturnType<BattleSimulation["spawnUnit"]>>[] = [];
 
     // Calculate spawn cells with circular formation and staggered delays
-    const spawnCells = this.calculateMultiSpawnCells(cellX, cellY, spawnCount, team);
+    const spawnCells = this.calculateMultiSpawnCells(
+      cellX,
+      cellY,
+      spawnCount,
+      team,
+      DeployAnywherePlacement.appliesTo(def),
+    );
 
     for (let i = 0; i < spawnCount; i++) {
       const spawnData = spawnCells[i] ?? { x: cellX, y: cellY, extraDelay: 0 };
@@ -883,7 +890,7 @@ export class BattleSession {
       if (def.archetype === "Spell") {
         this.validateInsideGridBounds(cellX, cellY);
       } else {
-        this.validatePlacement(team, cellX, cellY);
+        this.validatePlacement(team, cellX, cellY, DeployAnywherePlacement.appliesTo(def));
         this.validateBuildingFootprint(def, team, cellX, cellY);
       }
       return true;
@@ -1036,6 +1043,8 @@ private buildRuntimeStats(def: UnitDefinition, level: number): UnitRuntimeStats 
     attackStyle,
     damagePattern,
     meleeSplashAroundSelf: def.meleeSplashAroundSelf === true,
+    // Combat/CrownTowerDamage: share of every hit dealt to crown towers (absent = 100).
+    crownTowerDamagePercent: Math.max(0, Math.min(100, safeNumber(def.crownTowerDamagePercent ?? 100, 100))),
     abilities: parseAbilityStats(def.abilities),
     // Buildings/*: footprint, decay, dead zone, hidden, inferno, elixir collector.
     buildingRules: isBuilding ? parseBuildingRules(def.building) : null,
@@ -1102,6 +1111,7 @@ private buildRuntimeStats(def: UnitDefinition, level: number): UnitRuntimeStats 
     baseCellY: number,
     spawnCount: number,
     team: BattleTeam,
+    deployAnywhere = false,
   ): { x: number; y: number; extraDelay: number }[] {
     if (spawnCount <= 1) {
       return [{ x: baseCellX, y: baseCellY, extraDelay: 0 }];
@@ -1121,6 +1131,7 @@ private buildRuntimeStats(def: UnitDefinition, level: number): UnitRuntimeStats 
       const key = `${rx},${ry}`;
       if (usedCells.has(key)) return false;
       if (!nav.isWalkableCell({ x: rx, y: ry })) return false;
+      if (deployAnywhere) return DeployAnywherePlacement.canDeployAt(map, { x: rx, y: ry });
       try {
         return BattleMapAdapter.canTeamPlaceAt(map, team, { x: rx, y: ry }, towerState);
       } catch {
@@ -1261,12 +1272,14 @@ private buildRuntimeStats(def: UnitDefinition, level: number): UnitRuntimeStats 
 
   /**
    * Validates if a team is allowed to place a unit at the given grid cell,
-   * mirroring PlacementGrid.CanTeamPlaceAt logic from Unity.
+   * mirroring PlacementGrid.CanTeamPlaceAt logic from Unity. A deploy-anywhere
+   * troop only needs a walkable cell (Navigation/DeployAnywherePlacement).
    */
   private validatePlacement(
     team: BattleTeam,
     cellX: number,
     cellY: number,
+    deployAnywhere = false,
   ): void {
     const map = this.sim.map;
     const width = map.width;
@@ -1284,6 +1297,13 @@ private buildRuntimeStats(def: UnitDefinition, level: number): UnitRuntimeStats 
     if (!map.categories || map.categories.length !== width * height) {
       // Fail-safe: reject placement if we do not have categories.
       throw new Error("GRID_CATEGORIES_NOT_AVAILABLE");
+    }
+
+    if (deployAnywhere) {
+      if (!DeployAnywherePlacement.canDeployAt(map, { x: cellX, y: cellY })) {
+        throw new Error("PLACEMENT_NOT_ALLOWED");
+      }
+      return;
     }
 
     const towerState = this.sim.getTowerUnlockState();

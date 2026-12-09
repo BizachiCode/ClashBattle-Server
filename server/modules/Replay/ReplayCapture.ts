@@ -5,6 +5,8 @@ import { makeLogger } from "../Logger/index.js";
 import { getReplayStorage } from "./MySqlReplayStorage.js";
 import type { ReplayCompression } from "./ReplayStorage.js";
 import { ReplayUnitPhaseTracker } from "./ReplayUnitPhases.js";
+import { ReplaySpellTracker } from "./ReplaySpellFrames.js";
+import type { ReplaySpellSource, SpellFrame } from "./ReplaySpellFrames.js";
 import type { UnitRuntime } from "../BattleSimulation/Session/BattleTypes.js";
 
 const log = makeLogger("ReplayCapture");
@@ -115,6 +117,8 @@ export interface SnapshotFrame {
   w: TowerFrame[];
   /** Ids of units that despawned since the previous frame. */
   d?: number[];
+  /** Active persistent spells (complete list), see ReplaySpellFrames.ts. */
+  sp?: SpellFrame[];
 }
 
 // =============================================================================
@@ -154,8 +158,11 @@ export class ReplayCapture {
   /** Set of unit ids that existed in the previous frame (for despawn detection). */
   private prevUnitIds = new Set<number>();
 
-  /** Replicated phase changes (dash/spirit/charge/inferno/hidden), see ReplayUnitPhases.ts. */
+  /** Replicated phase changes (dash/spirit/charge/inferno/hidden/stealth/rage), see ReplayUnitPhases.ts. */
   private readonly phaseTracker = new ReplayUnitPhaseTracker();
+
+  /** Persistent spells (`sp` in the frames), see ReplaySpellFrames.ts. */
+  private readonly spellTracker = new ReplaySpellTracker();
 
   /** Initial state JSON, set once before the first snapshot. */
   private initialStateJson: string = "{}";
@@ -222,7 +229,7 @@ export class ReplayCapture {
   }
 
   /**
-   * @summary Records every replicated phase change (schema 30-34) at the tick
+   * @summary Records every replicated phase change (schema 30-36) at the tick
    * it happened, as `unit_phases` events (ReplayUnitPhases.ts). Called on
    * every advanced tick from `BattleRoom.update`, right after
    * {@link recordEvents}, so the event stream stays sorted by tick.
@@ -240,6 +247,10 @@ export class ReplayCapture {
    * Identity fields (team, maxHp, level, lane, isKing, cell for towers)
    * are recorded once per entity in their first-appearance frame and
    * dropped on subsequent deltas to keep payloads small.
+   *
+   * `spells` (the simulation's active persistent spells) adds `sp` to the
+   * frame and forces a frame on the tick their set changes
+   * (ReplaySpellFrames.ts).
    */
   recordSnapshotIfDue(
     currentTick: number,
@@ -267,8 +278,10 @@ export class ReplayCapture {
       activated?: boolean;
       config?: { cell?: { x: number; y: number }; isKing?: boolean; laneId?: number | null; maxHp?: number };
     }>,
+    spells?: ReadonlyMap<number, ReplaySpellSource>,
   ): void {
-    if (currentTick - this.lastSnapshotTick < this.snapshotIntervalTicks) {
+    const spellsChanged = spells !== undefined && this.spellTracker.changed(spells);
+    if (!spellsChanged && currentTick - this.lastSnapshotTick < this.snapshotIntervalTicks) {
       return;
     }
     this.lastSnapshotTick = currentTick;
@@ -408,6 +421,10 @@ export class ReplayCapture {
     };
     if (isKeyframe) frame.k = 1;
     if (despawned && despawned.length > 0) frame.d = despawned;
+    if (spells) {
+      const sp = this.spellTracker.capture(spells);
+      if (sp) frame.sp = sp;
+    }
 
     this.snapshots.push(frame);
   }

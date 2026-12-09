@@ -177,7 +177,11 @@ export class BattleRoom extends Room<BattleRoomState> {
     recordIncomingPayload: (payload) => this.recordIncomingPayload(payload),
     recordOutgoingPayload: (payload, recipients) =>
       this.recordOutgoingPayload(payload, recipients),
-    broadcastBattleEmote: (payload) => this.broadcast("battle_emote", payload),
+    broadcastBattleEmote: (payload) => {
+      this.broadcast("battle_emote", payload);
+      // Replays show the same bubbles (emote input, played back by the client).
+      this.session?.getReplay()?.recordEmote(this.serverTick, payload.userId, payload.emojiId);
+    },
     getClientCount: () => this.clients.length,
   });
 
@@ -431,14 +435,20 @@ export class BattleRoom extends Room<BattleRoomState> {
         maxElixir,
         baseElixirPerSecond,
         matchDurationSeconds,
+        // Clock the client shows until overtime starts (state.matchDurationSeconds
+        // goes from this to matchDurationSeconds, the hard limit, only then).
+        regularDurationSeconds: initialDurationSeconds,
+        // userId per seat: replayed emotes are matched to their side by it.
         decks: {
           player1: {
+            userId: match.player1?.id ?? 0,
             cards: match.player1DeckCardIds ?? [],
             levels: Object.fromEntries(
               (player1Units ?? []).map((u: any) => [u.unitId, u.level ?? 1]),
             ),
           },
           player2: {
+            userId: match.player2?.id ?? 0,
             cards: match.player2DeckCardIds ?? match.botDeck?.map((c) => c.unitId) ?? [],
             levels: Object.fromEntries(
               (player2Units ?? []).map((u: any) => [u.unitId, u.level ?? 1]),
@@ -944,6 +954,7 @@ export class BattleRoom extends Room<BattleRoomState> {
             this.serverTick,
             this.session.sim.units.values(),
             this.session.sim.towers.values(),
+            this.session.sim.activeSpells,
           );
         }
         if (

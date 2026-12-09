@@ -78,7 +78,8 @@ export type SpellTargets =
   | "BuildingsOnly"; // only buildings
 
 export interface UnitSpellConfig {
-  castShape: string; // "AreaOnGround" | "DirectionalLine"
+  /** "AreaOnGround" | "DirectionalLine" | "LingeringArea" | "StrikeStrongest" | "DeployUnits" */
+  castShape: string;
   radius: number;
   lineLength: number;
   lineWidth: number;
@@ -112,6 +113,60 @@ export interface UnitSpellConfig {
   minImpactDelaySeconds: number;
   maxImpactDelaySeconds: number;
   delayMaxDistanceCells: number;
+
+  // ---- Spell mechanics (Spells/*). All optional: older exports omit them. ----
+
+  /** The spell's stun is shown as a freeze (icy body) on the client. Gameplay is the same stun. */
+  stunAsFreeze?: boolean;
+
+  /** castShape "LingeringArea": what the zone does every tick while it lasts. */
+  zone?: UnitSpellZoneConfig | null;
+
+  /** castShape "StrikeStrongest": how many targets are struck. */
+  strike?: UnitSpellStrikeConfig | null;
+
+  /** castShape "DeployUnits": which troops land and how. */
+  deploy?: UnitSpellDeployConfig | null;
+}
+
+/** Lingering zone (Spells/LingeringZoneSystem). Every value is optional; see SpellConfigParser for defaults. */
+export interface UnitSpellZoneConfig {
+  /** Damage per second to enemies inside (spellTargets filter, crown towers scaled by crownTowerDamagePercent). */
+  damagePerSecond?: number;
+  /** Seconds between two damage pulses (each pulse deals damagePerSecond x interval). */
+  damageIntervalSeconds?: number;
+  /** Move speed multiplier of enemies inside (0.05..1, 1 = no slow). */
+  slowMoveSpeedMultiplier?: number;
+  /** Attack speed multiplier of enemies inside (0.05..1, 1 = no slow). */
+  slowAttackSpeedMultiplier?: number;
+  /** Pull toward the center, cells per second (enemy troops; buildings never move). */
+  pullCellsPerSecond?: number;
+  /** Rage on allied troops inside: move speed multiplier (>= 1, 1 = no rage). */
+  rageMoveSpeedMultiplier?: number;
+  /** Rage on allied troops inside: attack speed multiplier (>= 1, 1 = no rage). */
+  rageAttackSpeedMultiplier?: number;
+  /** Seconds an allied troop stays raged after leaving the zone. */
+  rageLingerSeconds?: number;
+  /** HP per second healed on allied troops inside. */
+  healPerSecond?: number;
+}
+
+/** Strongest-target strike (Spells/StrikeStrongestSpell). */
+export interface UnitSpellStrikeConfig {
+  /** How many enemies (highest current HP inside the radius) are struck. */
+  maxTargets?: number;
+}
+
+/** Unit drop (Spells/DeployUnitsSpell). */
+export interface UnitSpellDeployConfig {
+  /** UnitData id of the troop that lands (must be in units.json). */
+  unitId?: string | null;
+  /** How many land around the cast cell. */
+  spawnCount?: number;
+  /** Deploy delay (seconds) of each landed troop. */
+  deployDelaySeconds?: number;
+  /** Level of the landed troops. 0 = the spell's level. */
+  unitLevel?: number;
 }
 
 /**
@@ -183,6 +238,20 @@ export interface UnitDefinition {
    * the struck target. Optional: older exports omit it (= false).
    */
   meleeSplashAroundSelf?: boolean;
+
+  /**
+   * Troops only: the card may be deployed on any walkable cell of the arena,
+   * the enemy side included (Navigation/DeployAnywherePlacement). Optional:
+   * older exports omit it (= false).
+   */
+  deployAnywhere?: boolean;
+
+  /**
+   * Share (0..100) of this unit's damage dealt to crown towers (every hit:
+   * attacks, projectiles, splash, ability blasts, spell hits). Optional: older
+   * exports omit it (= 100).
+   */
+  crownTowerDamagePercent?: number;
 
   // Economy
   economy: UnitEconomyConfig;
@@ -263,7 +332,7 @@ export interface UnitDeathSpawnConfig {
 }
 
 export interface UnitSpiritConfig {
-  effectType: string; // "Fire" | "Ice" | "Heal"
+  effectType: string; // "Fire" | "Ice" | "Heal" | "None" (blast only)
   triggerRangeCells: number;
   aoeRadiusCells: number;
   impactDamageMultiplier: number;
@@ -298,6 +367,22 @@ export interface UnitSummonConfig {
   spawnProtectionSeconds: number;
 }
 
+export interface UnitStealthConfig {
+  revealSeconds: number;
+}
+
+export interface UnitRageConfig {
+  moveSpeedMultiplier: number;
+  attackSpeedMultiplier: number;
+  lingerSeconds: number;
+  aura: boolean;
+  auraRadiusCells: number;
+  auraAffectsSelf: boolean;
+  deathZone: boolean;
+  deathZoneRadiusCells: number;
+  deathZoneSeconds: number;
+}
+
 export interface UnitAbilitiesConfig {
   dash?: UnitDashConfig | null;
   charge?: UnitChargeConfig | null;
@@ -306,4 +391,6 @@ export interface UnitAbilitiesConfig {
   deathBomb?: UnitDeathBombConfig | null;
   spawnDamage?: UnitSpawnDamageConfig | null;
   summon?: UnitSummonConfig | null;
+  stealth?: UnitStealthConfig | null;
+  rage?: UnitRageConfig | null;
 }

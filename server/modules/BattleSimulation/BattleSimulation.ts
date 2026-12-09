@@ -46,6 +46,8 @@ import { AbilityRegistry } from "./Abilities/AbilityRegistry.js";
 import { BuildingSystems } from "./Buildings/BuildingSystems.js";
 import { aimCellOf, isMultiCellBuilding } from "./Buildings/BuildingFootprint.js";
 import { BuildingCombatRules } from "./Buildings/BuildingCombatRules.js";
+import { SpellMechanics } from "./Spells/SpellMechanics.js";
+import { SpellSlowStatus } from "./Spells/SpellSlowStatus.js";
 
 /**
  * Parameters used when spawning a new unit into the simulation.
@@ -137,6 +139,12 @@ export interface ActiveSpellRuntime {
 
   /** Total distance traveled (for line spells with max range). */
   distanceTraveled: number;
+
+  /** Crown tower damage share (0..100) of the card; absent = 100. */
+  crownTowerDamagePercent?: number;
+
+  /** The stun is drawn as a freeze (Spells/SpellFreezeStatus). */
+  stunAsFreeze?: boolean;
 }
 
 /**
@@ -255,6 +263,9 @@ export class BattleSimulation implements BattleSimulationContext {
 
   /** King tower activation rules (Towers/KingTowerRules). */
   readonly kingTowers: KingTowerRules;
+
+  /** Spell modules (Spells/*): lingering zones, strongest-target strikes, unit drops, freeze look. */
+  readonly spellMechanics: SpellMechanics;
 
   private readonly postAttackRetargetLockSeconds: number;
 
@@ -425,6 +436,25 @@ export class BattleSimulation implements BattleSimulationContext {
       mapWidth: this.map.width,
       mapHeight: this.map.height,
     });
+
+    // Spell layer (Spells/*): same small-hook pattern as the abilities.
+    this.spellMechanics = new SpellMechanics(this, {
+      activeSpells: this.activeSpells,
+      allocateSpellId: () => this.nextSpellId++,
+      mapWidth: this.map.width,
+      mapHeight: this.map.height,
+      isWalkable: (x, y) => !this.map.walkable || !!this.map.walkable[y * this.map.width + x],
+      invalidateUnitSpatialIndex: () => {
+        this.indexedTick = Number.MIN_SAFE_INTEGER;
+      },
+      damage: this.damageResolver,
+      applyStun: (unit, seconds) => this.applyStun(unit, seconds),
+      areaHit: (params) => this.castAreaSpell(params),
+      spawnChild: (team, unitId, level, cell, delay) =>
+        this.abilities.children.spawn(team, unitId, level, cell, 0, delay),
+      addRageZone: (zone) => this.abilities.rage.addZone(zone),
+      isInvulnerable: (unit) => this.abilities.isInvulnerable(unit),
+    });
   }
 
   /**
@@ -434,6 +464,11 @@ export class BattleSimulation implements BattleSimulationContext {
    */
   resolveAttackHitDamage(unit: UnitRuntime): number {
     return this.abilities.resolveAttackHitDamage(unit) * this.buildings.damageMultiplier(unit);
+  }
+
+  /** @internal Exposed via {@link BattleSimulationContext}: rage hit speed (Abilities/RageSystem) x zone slow (Spells/SpellSlowStatus). */
+  attackSpeedMultiplier(unit: UnitRuntime): number {
+    return this.abilities.attackSpeedMultiplier(unit) * SpellSlowStatus.attackSpeedMultiplierOf(unit);
   }
 
   /** @internal Allocates a new projectile id (used by ProjectileSystem). */
@@ -714,6 +749,8 @@ export class BattleSimulation implements BattleSimulationContext {
     // Buildings: footprint cells + centered body (Buildings/BuildingFootprint).
     // Every footprint cell is claimed now, so a same-tick spawn cannot land in it.
     this.buildings.onUnitSpawned(unit);
+    // Abilities: a stealth body starts hidden (Abilities/StealthSystem).
+    this.abilities.onUnitSpawned(unit);
     for (const cell of unit.footprintCells ?? []) {
       this.movementSimulator.claimCellForSpawn(cell, id, isFlying);
     }
@@ -762,13 +799,13 @@ export class BattleSimulation implements BattleSimulationContext {
 
     const durationSeconds = spell?.duration ?? 0;
 
-    // Distance-scaled impact delay (clash-royale-style cast time). Only
-    // applies to area spells - directional spells (the log) carry their
+    // Distance-scaled impact delay (clash-royale-style cast time). Applies to
+    // every shape but the line - directional spells (the log) carry their
     // own travel time so an extra delay would feel laggy. The resolved
     // delay is shipped to the client so the telegraph animation lines up
     // with the actual damage tick.
     const impactDelaySeconds =
-      castShape === "AreaOnGround"
+      castShape !== "DirectionalLine"
         ? this.resolveImpactDelaySeconds(params.team, params.centerCell, spell)
         : 0;
 
@@ -801,6 +838,8 @@ export class BattleSimulation implements BattleSimulationContext {
         break;
       case "AreaOnGround":
       default:
+        // LingeringArea / StrikeStrongest / DeployUnits (Spells/SpellMechanics).
+        if (this.spellMechanics.schedule(params, impactDelaySeconds)) break;
         this.scheduleAreaSpell(params, impactDelaySeconds, durationSeconds, spell);
         break;
     }
@@ -997,6 +1036,7 @@ export class BattleSimulation implements BattleSimulationContext {
         // Apply stun
         if (stunSeconds > 0 && unit.hp > 0) {
           this.applyStun(unit, stunSeconds);
+          this.spellMechanics.onSpellStun(unit, spell, stunSeconds);
         }
       }
     }
@@ -1014,7 +1054,10 @@ export class BattleSimulation implements BattleSimulationContext {
           // applyKnockback / applyStun are typed for UnitRuntime so they
           // physically cannot be called on a TowerRuntime; this comment
           // is here as a guard against anyone bypassing the type system.
-          this.applyDamageToTower(tower, damage, { kind: "spell" });
+          this.applyDamageToTower(tower, damage, {
+            kind: "spell",
+            crownTowerDamagePercent: params.stats.crownTowerDamagePercent,
+          });
         }
       }
     }
@@ -1062,6 +1105,8 @@ export class BattleSimulation implements BattleSimulationContext {
       hitUnitIds: new Set(),
       hitTowerIds: new Set(),
       distanceTraveled: 0,
+      crownTowerDamagePercent: params.stats.crownTowerDamagePercent,
+      stunAsFreeze: spell.stunAsFreeze === true,
     };
 
     this.activeSpells.set(id, active);
@@ -1133,6 +1178,8 @@ export class BattleSimulation implements BattleSimulationContext {
     this.projectileSystem.update(deltaSeconds);
     // Phase 4.9: buildings - hidden (Tesla) pop-up phase machine + guards.
     this.buildings.afterCombat(currentTick);
+    // Phase 4.95: abilities - stealth hide / reveal (this tick's swings started).
+    this.abilities.afterCombat(currentTick);
 
     // Phase 5: Active spells (e.g., rolling log)
     this.updateActiveSpells(deltaSeconds);
@@ -1142,6 +1189,8 @@ export class BattleSimulation implements BattleSimulationContext {
     // a unit in the same tick as the log moves stays consistent in event
     // ordering with the cosmetic broadcast already emitted at cast time.
     this.processPendingSpellCasts();
+    // Phase 5a.1: spell mechanics (zone/strike/drop impacts, zones, slow/pull/freeze statuses).
+    this.spellMechanics.update(currentTick);
 
     // Phase 5b: Status effects (stun decrement)
     this.updateStatusEffects(deltaSeconds);
@@ -1351,6 +1400,7 @@ export class BattleSimulation implements BattleSimulationContext {
     const toRemove: number[] = [];
 
     for (const spell of this.activeSpells.values()) {
+      if (this.spellMechanics.ownsActiveSpell(spell)) continue; // zones: Spells/LingeringZoneSystem
       spell.elapsed += deltaSeconds;
 
       if (spell.castShape === "DirectionalLine") {
@@ -1398,6 +1448,7 @@ export class BattleSimulation implements BattleSimulationContext {
             }
             if (spell.stunSeconds > 0 && unit.hp > 0) {
               this.applyStun(unit, spell.stunSeconds);
+              this.spellMechanics.onSpellStun(unit, spell, spell.stunSeconds);
             }
           }
         }
@@ -1417,7 +1468,10 @@ export class BattleSimulation implements BattleSimulationContext {
             // Towers take damage only - never knockback or stun (same
             // policy as the area-spell tower loop above). Keep this loop
             // free of side-effects beyond `applyDamageToTower`.
-            this.applyDamageToTower(tower, spell.damage, { kind: "spell" });
+            this.applyDamageToTower(tower, spell.damage, {
+              kind: "spell",
+              crownTowerDamagePercent: spell.crownTowerDamagePercent,
+            });
           }
         }
 

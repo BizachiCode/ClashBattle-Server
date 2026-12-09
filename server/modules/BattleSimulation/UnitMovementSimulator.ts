@@ -24,6 +24,9 @@ import { GridNavMesh } from "./Navigation/GridNavMesh.js";
 import { featureFlags } from "../../config.js";
 import { BATTLE_TUNING_DEFAULTS, BattleTuning } from "./Session/BattleTuning.js";
 import { ChargeSystem } from "./Abilities/ChargeSystem.js";
+import { RageSystem } from "./Abilities/RageSystem.js";
+import { SpellPull } from "./Spells/SpellPull.js";
+import { SpellSlowStatus } from "./Spells/SpellSlowStatus.js";
 import { aimCellOf, occupiedCellsOf } from "./Buildings/BuildingFootprint.js";
 import { pickMeleeApproachCell } from "./Navigation/MeleeApproach.js";
 import { orderLaneObjectives } from "./Navigation/LaneObjectiveRules.js";
@@ -439,6 +442,8 @@ export class UnitMovementSimulator {
       if (!this.canUnitMove(unit)) continue;
       // Skip movement for stunned units
       if ((unit.stunRemaining ?? 0) > 0) continue;
+      // A lingering zone drags this unit: its own walk is held (Spells/SpellPull).
+      if (SpellPull.isHeld(unit)) continue;
       if (unit.state !== UnitState.Walking) continue;
       // An ability owns this unit's position (dash flight, spirit leap).
       if (unit.abilityMotionLock === true) continue;
@@ -449,8 +454,13 @@ export class UnitMovementSimulator {
         continue;
       }
 
+      // Charge ramp + rage status + zone slow (Abilities/ChargeSystem, Abilities/RageSystem, Spells/SpellSlowStatus).
       const distance =
-        unit.stats.moveSpeedCellsPerSecond * deltaSeconds * this.charge.getSpeedMultiplier(unit);
+        unit.stats.moveSpeedCellsPerSecond *
+        deltaSeconds *
+        this.charge.getSpeedMultiplier(unit) *
+        RageSystem.moveSpeedMultiplierOf(unit) *
+        SpellSlowStatus.moveSpeedMultiplierOf(unit);
       if (distance <= 0) continue;
 
       const carryBefore = Math.max(0, unit.moveCarryCells ?? 0);

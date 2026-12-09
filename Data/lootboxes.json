@@ -166,6 +166,214 @@
                     "minAmount": 100,
                     "maxAmount": 300,
                     "weight": 25
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pirate_captain",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_cutthroat",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_sea_bard",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_hammerhead",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_reef_raider",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_phantom_corsair",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_powder_skulls",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_land_shark",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_kraken_tentacle",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_sharpshooter",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_axe_matt",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_gunner_sam",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_slugger",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_watchdog",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pug_pack",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_brute",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_zombie_horde",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_crawlers",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bloater",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_toxic_cloud",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_frost_nova",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_war_drums",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_thunderstrike",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_powder_keg",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pirate_barrel",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_whirlpool",
+                    "currencyId": "",
+                    "minAmount": 3,
+                    "maxAmount": 10,
+                    "weight": 10
                 }
             ]
         },
@@ -351,6 +559,214 @@
                     "minAmount": 300,
                     "maxAmount": 800,
                     "weight": 30
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pirate_captain",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_cutthroat",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_sea_bard",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_hammerhead",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_reef_raider",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_phantom_corsair",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_powder_skulls",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_land_shark",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_kraken_tentacle",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_sharpshooter",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_axe_matt",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_gunner_sam",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_slugger",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_watchdog",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pug_pack",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_brute",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_zombie_horde",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_crawlers",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bloater",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_toxic_cloud",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_frost_nova",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_war_drums",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_thunderstrike",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_powder_keg",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pirate_barrel",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_whirlpool",
+                    "currencyId": "",
+                    "minAmount": 8,
+                    "maxAmount": 25,
+                    "weight": 10
                 }
             ]
         },
@@ -536,6 +952,214 @@
                     "minAmount": 1000,
                     "maxAmount": 2500,
                     "weight": 20
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pirate_captain",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_cutthroat",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_sea_bard",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_hammerhead",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_reef_raider",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_phantom_corsair",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_powder_skulls",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_land_shark",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_kraken_tentacle",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_sharpshooter",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_axe_matt",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_gunner_sam",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_slugger",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_watchdog",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pug_pack",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_brute",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_zombie_horde",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_crawlers",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_bloater",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_toxic_cloud",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_frost_nova",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_war_drums",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_thunderstrike",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_powder_keg",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_pirate_barrel",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
+                },
+                {
+                    "rewardType": "UnitCopies",
+                    "unitId": "unit_whirlpool",
+                    "currencyId": "",
+                    "minAmount": 20,
+                    "maxAmount": 50,
+                    "weight": 6
                 }
             ]
         }

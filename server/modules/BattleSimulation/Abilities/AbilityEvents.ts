@@ -30,15 +30,29 @@ export const ABILITY_EVENT_TYPES = [
   "death_bomb_explode",
   /** Deploy zap (Electro Wizard) at cellX/Y, radiusCells, damage. */
   "unit_spawn_zap",
-  /** Summon wave: `count` × spawnedUnitId around the summoner (waveIndex). */
+  /** Summon wave: `count` x spawnedUnitId around the summoner (waveIndex). */
   "unit_summon",
-  /** Death spawn: `count` × spawnedUnitId around the dead unit's cell. */
+  /** Death spawn: `count` x spawnedUnitId around the dead unit's cell. */
   "unit_death_spawn",
   /**
    * Elixir Collector payout (Buildings/ElixirCollectorSystem). count = elixir
    * granted (0 when the bar was full), damage = configured amount.
    */
   "building_elixir",
+  /**
+   * Rage zone dropped where a unit died (Abilities/RageSystem). cellX/Y =
+   * zone center, radiusCells, delaySeconds = zone duration, endTick = the
+   * tick it expires, unitId = the dead unit (VFX lookup).
+   */
+  "rage_zone_spawn",
+  /**
+   * One target struck by a strongest-target spell (Spells/StrikeStrongestSpell),
+   * one event per target. unitId = the spell card (VFX lookup), cellX/Y = the
+   * struck cell, targetUnitId = the struck unit (-1 for a crown tower), damage,
+   * radiusCells = spell radius, waveIndex = strike order (0 = highest HP),
+   * count = targets struck by this cast.
+   */
+  "spell_strike",
 ] as const;
 
 export type AbilityEventType = (typeof ABILITY_EVENT_TYPES)[number];
@@ -60,6 +74,7 @@ const SNAPSHOT_CRITICAL: ReadonlySet<string> = new Set<string>([
   "spirit_explode",
   "death_bomb_explode",
   "unit_spawn_zap",
+  "spell_strike",
 ]);
 
 export function isAbilityEventType(type: string): type is AbilityEventType {

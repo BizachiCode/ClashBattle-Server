@@ -364,6 +364,13 @@ export interface UnitRuntimeStats {
   meleeSplashAroundSelf?: boolean;
 
   /**
+   * Share (0..100) of this unit's damage dealt to CROWN towers (every hit:
+   * attacks, projectiles, splash, ability blasts). Absent = 100. Applied by
+   * DamageResolver.applyToTower (Combat/CrownTowerDamage).
+   */
+  crownTowerDamagePercent?: number;
+
+  /**
    * Ability config blocks (Abilities/*), resolved from units.json by
    * BattleSession.buildRuntimeStats. Null/absent = no abilities; each block
    * inside is also optional (absent = that ability is off).
@@ -678,6 +685,9 @@ export interface UnitRuntime {
   /** Per-ability state, created lazily by the ability modules. */
   abilityState?: UnitAbilityState;
 
+  /** Statuses left by spells (Spells/*): freeze look, zone slow and pull. Created lazily. */
+  spellStatus?: UnitSpellStatusState;
+
   // ---- Building runtime (Buildings/*). All optional; absent = inactive. ----
 
   /**
@@ -729,6 +739,9 @@ export interface ProjectileRuntime {
 
   /** Homing speed in cells per second. */
   speedCellsPerSecond?: number;
+
+  /** Shooter's crown tower damage share (0..100), copied at launch so it survives its death. */
+  crownTowerDamagePercent?: number;
 }
 
 /**
@@ -795,7 +808,8 @@ export interface UnitDeathSpawnRuntime {
   spawnProtectionSeconds: number;
 }
 
-export type SpiritEffectType = "Fire" | "Ice" | "Heal";
+/** "None" = blast only (kamikaze troops): damage, no extra effect. */
+export type SpiritEffectType = "Fire" | "Ice" | "Heal" | "None";
 
 /** Kamikaze spirit: leaps onto its target and explodes (AoE + per-type effect). */
 export interface UnitSpiritRuntime {
@@ -840,6 +854,29 @@ export interface UnitSummonRuntime {
   spawnProtectionSeconds: number;
 }
 
+/** Stealth (Abilities/StealthSystem): untargetable while it has not attacked for `revealSeconds`. */
+export interface UnitStealthRuntime {
+  /** Seconds the unit stays visible after its last attack swing. */
+  revealSeconds: number;
+}
+
+/**
+ * Rage (Abilities/RageSystem): raged allied troops move and attack faster.
+ * Sources: an aura around the living unit and/or a zone dropped where it dies.
+ */
+export interface UnitRageRuntime {
+  moveSpeedMultiplier: number;
+  attackSpeedMultiplier: number;
+  /** Seconds a troop stays raged after leaving the aura / zone. */
+  lingerSeconds: number;
+  aura: boolean;
+  auraRadiusCells: number;
+  auraAffectsSelf: boolean;
+  deathZone: boolean;
+  deathZoneRadiusCells: number;
+  deathZoneSeconds: number;
+}
+
 /** All ability config blocks of a unit. Absent block = ability off. */
 export interface UnitAbilityStats {
   dash?: UnitDashRuntime | null;
@@ -849,6 +886,8 @@ export interface UnitAbilityStats {
   deathBomb?: UnitDeathBombRuntime | null;
   spawnDamage?: UnitSpawnDamageRuntime | null;
   summon?: UnitSummonRuntime | null;
+  stealth?: UnitStealthRuntime | null;
+  rage?: UnitRageRuntime | null;
 }
 
 /** Replicated dash phase (UnitViewState.dashPhase). */
@@ -912,6 +951,32 @@ export interface UnitAbilityState {
   // SummonSystem
   summonNextTick?: number;
   summonWaveIndex?: number;
+
+  // StealthSystem
+  /** Hidden again from this tick on (pushed forward while the unit swings). */
+  stealthRevealUntilTick?: number;
+  stealthHidden?: boolean;
+
+  // RageSystem (rage status of THIS unit, whatever the source)
+  rageRemaining?: number;
+  rageMoveMultiplier?: number;
+  rageAttackMultiplier?: number;
+}
+
+/**
+ * Statuses spells leave on a unit (Spells/*). The slow and the pull hold are
+ * written by the zones of one tick and read by the movement / swings of the
+ * NEXT tick; SpellMechanics clears them before the zones run again.
+ */
+export interface UnitSpellStatusState {
+  /** Seconds of freeze LOOK left (Spells/SpellFreezeStatus). The gameplay is the sim stun. */
+  freezeRemaining?: number;
+  /** A zone slows this unit (multipliers below, strongest = lowest wins). */
+  slowed?: boolean;
+  slowMoveMultiplier?: number;
+  slowAttackMultiplier?: number;
+  /** A zone pulls this unit: its own walk is held (it may still attack). */
+  pullHeld?: boolean;
 }
 
 // ============================================================================

@@ -15,3 +15,7 @@ build
 .env
 .env.*
 !.env.example
+
+# Admin upload bundles land in Data/ (the JSON files are what the server reads)
+Data/*.zip
+!Data/clash_battle_server_bundle.zip

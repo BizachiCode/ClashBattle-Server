@@ -14,6 +14,7 @@ import {
   DamageSource,
   recordUnitHit,
 } from "./CombatFeedback.js";
+import { crownTowerDamageScale } from "./CrownTowerDamage.js";
 
 /**
  * @summary Centralizes mutations of HP for units and towers and the
@@ -60,9 +61,11 @@ export class DamageResolver {
 
   /**
    * Applies damage to a tower. Emits "tower_destroyed" when HP reaches 0.
-   * Returns true if the tower was just destroyed by this call.
+   * Returns true if the tower was just destroyed by this call. The dealer's
+   * crown tower damage share scales the hit first (Combat/CrownTowerDamage).
    */
   applyToTower(tower: TowerRuntime, damage: number, source?: DamageSource): boolean {
+    damage *= crownTowerDamageScale(source);
     if (damage <= 0 || !tower.alive || tower.hp <= 0) return false;
 
     const prevHp = tower.hp;

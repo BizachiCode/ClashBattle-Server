@@ -89,4 +89,12 @@ export interface BattleSimulationContext {
    * bonuses (a Charge hit). Consumes the bonus. Absent = damagePerHit.
    */
   resolveAttackHitDamage?(unit: UnitRuntime): number;
+
+  /**
+   * Hit-speed multiplier of `unit` right now (a raged troop swings faster,
+   * Abilities/RageSystem; a unit slowed by a spell zone swings slower,
+   * Spells/SpellSlowStatus). The attack animation and the gap between
+   * swings are divided by it. Absent = 1.
+   */
+  attackSpeedMultiplier?(unit: UnitRuntime): number;
 }

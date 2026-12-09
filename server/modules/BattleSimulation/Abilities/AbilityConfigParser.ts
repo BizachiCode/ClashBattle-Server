@@ -76,7 +76,7 @@ export function parseAbilityStats(
     const s = raw.spirit;
     const effect = String(s.effectType ?? "Fire");
     const effectType: SpiritEffectType =
-      effect === "Ice" || effect === "Heal" ? effect : "Fire";
+      effect === "Ice" || effect === "Heal" || effect === "None" ? effect : "Fire";
     out.spirit = {
       effectType,
       triggerRangeCells: num(s.triggerRangeCells, 2),
@@ -125,6 +125,34 @@ export function parseAbilityStats(
         firstIntervalSeconds: num(s.firstIntervalSeconds, 0),
         spawnedLevel: Math.floor(num(s.spawnedLevel, 0)),
         spawnProtectionSeconds: num(s.spawnProtectionSeconds, 0),
+      };
+      any = true;
+    }
+  }
+
+  if (raw.stealth) {
+    out.stealth = {
+      revealSeconds: num(raw.stealth.revealSeconds, 1.8),
+    };
+    any = true;
+  }
+
+  if (raw.rage) {
+    const r = raw.rage;
+    const aura = bool(r.aura, true);
+    const deathZone = bool(r.deathZone, false);
+    // A block with no source rages nobody: keep it off.
+    if (aura || deathZone) {
+      out.rage = {
+        moveSpeedMultiplier: num(r.moveSpeedMultiplier, 1.35, 1),
+        attackSpeedMultiplier: num(r.attackSpeedMultiplier, 1.35, 1),
+        lingerSeconds: num(r.lingerSeconds, 0.5),
+        aura,
+        auraRadiusCells: num(r.auraRadiusCells, 3),
+        auraAffectsSelf: bool(r.auraAffectsSelf, false),
+        deathZone,
+        deathZoneRadiusCells: num(r.deathZoneRadiusCells, 2.5),
+        deathZoneSeconds: num(r.deathZoneSeconds, 4, 0.1),
       };
       any = true;
     }

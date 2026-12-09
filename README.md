@@ -212,7 +212,7 @@ The settings assets live in `Assets/ClashBattle/Res/GameData/Settings/`.
 |----------|---------|-------------|
 | `NODE_ENV` | `development` | `development` or `production` |
 | `PORT` | `2567` | HTTP and WebSocket port |
-| `TRUST_PROXY` | on in dev, off in prod | Set `1` when the server runs behind Nginx, Cloudflare or another proxy, so rate limits see the real client IP |
+| `TRUST_PROXY` | on in dev, off in prod | Set `1` when the server runs behind Nginx or another reverse proxy, so rate limits see the real client IP. Behind Cloudflare the proxy must also pass the real IP (see section 7) |
 | `CORS_ORIGIN` | (empty) | Allowed browser origin in production, for WebGL builds (development accepts any origin) |
 
 **Database**
@@ -402,7 +402,7 @@ nssm start ClashBattleServer
 - [ ] `NODE_ENV=production` on the process
 - [ ] Strong `JWT_SECRET` and `ADMIN_API_KEY` (the server refuses placeholders)
 - [ ] All development helpers set to `0`
-- [ ] `TRUST_PROXY=1` behind Nginx or Cloudflare
+- [ ] `TRUST_PROXY=1` behind Nginx, plus the Cloudflare real IP file if the domain uses the Cloudflare proxy (section 7)
 - [ ] Only ports 80 and 443 open to the internet; port 2567 reachable only through the proxy
 - [ ] `/metrics` and `/admin` blocked or restricted at the proxy (see the Nginx example)
 - [ ] Daily database backups
@@ -455,6 +455,42 @@ Certbot adds the HTTPS block and renews the certificate automatically. In Unity 
 If you restrict `/admin` to your IP, run the Unity data export from that IP (or allow it temporarily).
 
 **Cloudflare instead of Certbot:** add the domain to Cloudflare, point the DNS record to your server with the proxy on, set SSL/TLS to **Full (strict)** and keep Nginx as above. WebSockets are enabled by default on Cloudflare.
+
+**Behind Cloudflare, pass the real player IP.** With the Cloudflare proxy on, every request reaches Nginx from a Cloudflare address. Without the file below the server sees that address as the player's IP: all players behind the same Cloudflare data center share the per-IP rate limits (`429 Too Many Requests` at login or matchmaking), and the `/admin` allow rule never matches your IP. Create `/etc/nginx/conf.d/cloudflare-real-ip.conf` (current ranges: https://www.cloudflare.com/ips/):
+
+```nginx
+# Cloudflare ranges: https://www.cloudflare.com/ips/
+set_real_ip_from 173.245.48.0/20;
+set_real_ip_from 103.21.244.0/22;
+set_real_ip_from 103.22.200.0/22;
+set_real_ip_from 103.31.4.0/22;
+set_real_ip_from 141.101.64.0/18;
+set_real_ip_from 108.162.192.0/18;
+set_real_ip_from 190.93.240.0/20;
+set_real_ip_from 188.114.96.0/20;
+set_real_ip_from 197.234.240.0/22;
+set_real_ip_from 198.41.128.0/17;
+set_real_ip_from 162.158.0.0/15;
+set_real_ip_from 104.16.0.0/13;
+set_real_ip_from 104.24.0.0/14;
+set_real_ip_from 172.64.0.0/13;
+set_real_ip_from 131.0.72.0/22;
+set_real_ip_from 2400:cb00::/32;
+set_real_ip_from 2606:4700::/32;
+set_real_ip_from 2803:f800::/32;
+set_real_ip_from 2405:b500::/32;
+set_real_ip_from 2405:8100::/32;
+set_real_ip_from 2a06:98c0::/29;
+set_real_ip_from 2c0f:f248::/32;
+
+real_ip_header CF-Connecting-IP;
+```
+
+Reload Nginx and keep `TRUST_PROXY=1`: Nginx now forwards the real IP and the server trusts that one hop. `sudo tail -f /var/log/nginx/access.log` should show your own IP, not a Cloudflare one. For extra safety allow ports 80 and 443 only from the Cloudflare ranges in the firewall.
+
+Caddy users: set the global option `servers { trusted_proxies static <Cloudflare ranges>  client_ip_headers CF-Connecting-IP }` and add `header_up X-Forwarded-For {client_ip}` inside `reverse_proxy`.
+
+Players on the same network (office, school, playtest event) still share one public IP. For a playtest with many people on one network, raise `RATE_LIMIT_GLOBAL_MAX`, `RATE_LIMIT_AUTH_MAX` and `RATE_LIMIT_MATCHMAKING_MAX` and restart the server.
 
 ---
 

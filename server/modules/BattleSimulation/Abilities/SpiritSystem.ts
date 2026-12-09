@@ -39,6 +39,9 @@ import { StatusEffectSystem } from "./StatusEffectSystem.js";
  *      Ice  -> freeze on enemies (sim stun; an already stunned unit is not
  *             refreshed -> no permafreeze).
  *      Heal -> heal-over-time on ALLIES (still damages enemies, CR parity).
+ *      None -> blast only. With `preferredTarget: BuildingOnly` this is the
+ *             kamikaze troop that runs past troops and explodes on the first
+ *             building / crown tower it reaches.
  *
  * The landing cell is the densest enemy cluster the blast can cover while the
  * triggering victim stays inside it. Against a tower the spirit lands on the

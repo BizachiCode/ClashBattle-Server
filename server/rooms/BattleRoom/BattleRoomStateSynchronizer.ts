@@ -9,13 +9,16 @@ import { UnitState } from "../../modules/BattleSimulation/Session/BattleTypes.js
 import {
   chargePhaseOf,
   dashPhaseOf,
+  ragePhaseOf,
   spiritLeapPhaseOf,
+  stealthPhaseOf,
 } from "../../modules/BattleSimulation/Abilities/AbilitySystem.js";
 import {
   hiddenPhaseOf,
   infernoStageOf,
 } from "../../modules/BattleSimulation/Buildings/BuildingSystems.js";
 import { KingTowerRules } from "../../modules/BattleSimulation/Towers/KingTowerRules.js";
+import { frozenPhaseOf } from "../../modules/BattleSimulation/Spells/SpellFreezeStatus.js";
 
 export class BattleRoomStateSynchronizer {
   // Reusable sets to avoid GC pressure (allocated once)
@@ -130,9 +133,13 @@ export class BattleRoomStateSynchronizer {
       view.dashPhase = dashPhaseOf(unit);
       view.spiritLeapPhase = spiritLeapPhaseOf(unit);
       view.chargePhase = chargePhaseOf(unit);
+      view.stealthPhase = stealthPhaseOf(unit);
+      view.ragePhase = ragePhaseOf(unit);
       // Building phases (Buildings/*).
       view.infernoStage = infernoStageOf(unit);
       view.hiddenPhase = hiddenPhaseOf(unit);
+      // Spell statuses (Spells/*).
+      view.frozenPhase = frozenPhaseOf(unit);
       const dashFlight = unit.abilityState?.dash;
       if (dashFlight) {
         view.facingDir = this.resolveFacingDir(

@@ -160,6 +160,9 @@ const DEFS: UnitDefinition[] = [
   def("hut", "Building"),
   def("army", "Troop", { spawnCount: 3 }),
   def("fighter", "Troop", { attackRange: 1.5 }),
+  def("digger", "Troop", {}, { deployAnywhere: true }),
+  def("digger_pack", "Troop", { spawnCount: 3 }, { deployAnywhere: true }),
+  def("digger_hut", "Building", {}, { deployAnywhere: true }),
   def("area_all", "Spell", { damage: 5 }, { spell: spellConfig({ spellTargets: "All" }) }),
   def("area_troops", "Spell", { damage: 5 }, { spell: spellConfig({ spellTargets: "TroopsOnly" }) }),
   def("area_buildings", "Spell", { damage: 5 }, { spell: spellConfig({ spellTargets: "BuildingsOnly" }) }),
@@ -270,6 +273,27 @@ describe("Card placement (offline mirror: Offline/Navigation/OfflineBattleSimula
     bRight.alive = false;
     assert.strictEqual(play(session, 1, "troop", 4, 1), "OK");
     assert.strictEqual(play(session, 1, "troop", 4, 4), "PLACEMENT_NOT_ALLOWED"); // other lane still locked
+  });
+
+  it("deploy anywhere: any walkable cell for that troop, never a tower, the river or out of bounds", () => {
+    const { session, sim } = createSession();
+    assert.strictEqual(play(session, 1, "digger", 1, 1), "OK"); // enemy base
+    assert.strictEqual(play(session, 1, "digger", 4, 1), "OK"); // locked enemy unlock zone
+    assert.strictEqual(play(session, 1, "digger", 5, 1), "OK"); // bridge (walkable)
+    assert.strictEqual(play(session, 1, "digger", 5, 2), "PLACEMENT_NOT_ALLOWED"); // river
+    assert.strictEqual(play(session, 1, "digger", 2, 0), "PLACEMENT_NOT_ALLOWED"); // enemy princess pad
+    assert.strictEqual(play(session, 1, "digger", 0, 2), "PLACEMENT_NOT_ALLOWED"); // enemy king pad
+    assert.strictEqual(play(session, 1, "digger", 40, 1), "INVALID_CELL_COORDS");
+    assert.strictEqual(play(session, 2, "digger", 9, 2), "OK"); // P2 on P1's side
+    // The extra bodies of a multi-unit drop also land on the enemy side.
+    assert.strictEqual(play(session, 1, "digger_pack", 2, 3), "OK");
+    const pack = unitsOf(sim, "digger_pack");
+    assert.strictEqual(pack.length, 3);
+    for (const u of pack) assert.ok(u.cell.x <= 4, `pack body at (${u.cell.x},${u.cell.y}) stays near the drop`);
+    // Buildings never use the rule (troops only), and the bot query agrees.
+    assert.strictEqual(play(session, 1, "digger_hut", 1, 1), "PLACEMENT_NOT_ALLOWED");
+    assert.strictEqual(session.isCardPlacementLegal(BattleTeam.Player1, "digger", 1, 1), true);
+    assert.strictEqual(session.isCardPlacementLegal(BattleTeam.Player1, "troop", 1, 1), false);
   });
 
   it("one-cell buildings follow the troop rule; spells go anywhere in bounds", () => {

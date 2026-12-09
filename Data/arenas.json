@@ -47,6 +47,78 @@
                     "maxTrophies": 599
                 }
             ]
+        },
+        {
+            "arenaId": "arena_3",
+            "displayName": "Summit Stadium",
+            "trophiesRequired": 600,
+            "mapName": "Arena_3",
+            "loadAdditively": false,
+            "levels": [
+                {
+                    "levelIndex": 0,
+                    "minTrophies": 600,
+                    "maxTrophies": 699
+                },
+                {
+                    "levelIndex": 1,
+                    "minTrophies": 700,
+                    "maxTrophies": 799
+                },
+                {
+                    "levelIndex": 2,
+                    "minTrophies": 800,
+                    "maxTrophies": 899
+                }
+            ]
+        },
+        {
+            "arenaId": "arena_4",
+            "displayName": "Dune Stadium",
+            "trophiesRequired": 900,
+            "mapName": "Arena_4",
+            "loadAdditively": false,
+            "levels": [
+                {
+                    "levelIndex": 0,
+                    "minTrophies": 900,
+                    "maxTrophies": 999
+                },
+                {
+                    "levelIndex": 1,
+                    "minTrophies": 1000,
+                    "maxTrophies": 1099
+                },
+                {
+                    "levelIndex": 2,
+                    "minTrophies": 1100,
+                    "maxTrophies": 1199
+                }
+            ]
+        },
+        {
+            "arenaId": "arena_5",
+            "displayName": "Ember Stadium",
+            "trophiesRequired": 1200,
+            "mapName": "Arena_5",
+            "loadAdditively": false,
+            "levels": [
+                {
+                    "levelIndex": 0,
+                    "minTrophies": 1200,
+                    "maxTrophies": 1299
+                },
+                {
+                    "levelIndex": 1,
+                    "minTrophies": 1300,
+                    "maxTrophies": 1399
+                },
+                {
+                    "levelIndex": 2,
+                    "minTrophies": 1400,
+                    "maxTrophies": 1499
+                }
+            ]
         }
     ]
 }

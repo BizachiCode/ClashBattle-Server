@@ -81,6 +81,16 @@ export function chargePhaseOf(unit: UnitRuntime): number {
   return unit.abilityState?.isCharging === true ? 1 : 0;
 }
 
+/** Replicated stealth phase (0 visible or no stealth / 1 hidden: enemies cannot target it). */
+export function stealthPhaseOf(unit: UnitRuntime): number {
+  return unit.abilityState?.stealthHidden === true ? 1 : 0;
+}
+
+/** Replicated rage phase (0 none / 1 raged: faster move + attack). */
+export function ragePhaseOf(unit: UnitRuntime): number {
+  return (unit.abilityState?.rageRemaining ?? 0) > 0 ? 1 : 0;
+}
+
 /** Converts seconds to a whole number of ticks (>= min). Deterministic. */
 export function secondsToTicks(seconds: number, tickRate: number, min = 1): number {
   return Math.max(min, Math.ceil(Math.max(0, seconds) * tickRate - 1e-9));

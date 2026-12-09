@@ -25,12 +25,17 @@ export class ChildUnitSpawner {
     this.resolver = resolver;
   }
 
+  /**
+   * @param deployDelaySeconds 0 for ability children (they fight at once);
+   *   a unit-drop spell (Spells/DeployUnitsSpell) passes a real deploy delay.
+   */
   spawn(
     team: BattleTeam,
     unitId: string,
     level: number,
     cell: GridCoord,
     spawnProtectionSeconds: number,
+    deployDelaySeconds = 0,
   ): UnitRuntime | null {
     if (!unitId) return null;
     const stats = this.resolver ? this.resolver(unitId, Math.max(1, level)) : null;
@@ -48,7 +53,7 @@ export class ChildUnitSpawner {
       team,
       unitId,
       stats,
-      deployDelaySeconds: 0,
+      deployDelaySeconds: Math.max(0, deployDelaySeconds),
       spawnCell: { x: cell.x | 0, y: cell.y | 0 },
     });
 

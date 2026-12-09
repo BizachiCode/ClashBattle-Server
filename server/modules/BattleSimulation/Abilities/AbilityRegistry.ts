@@ -9,9 +9,11 @@ import { ChildUnitSpawner } from "./ChildUnitSpawner.js";
 import { DashSystem } from "./DashSystem.js";
 import { DeathBombSystem } from "./DeathBombSystem.js";
 import { DeathSpawnSystem } from "./DeathSpawnSystem.js";
+import { RageSystem } from "./RageSystem.js";
 import { SpawnDamageSystem } from "./SpawnDamageSystem.js";
 import { SpiritSystem } from "./SpiritSystem.js";
 import { StatusEffectSystem } from "./StatusEffectSystem.js";
+import { StealthSystem } from "./StealthSystem.js";
 import { SummonSystem } from "./SummonSystem.js";
 
 /**
@@ -22,21 +24,24 @@ import { SummonSystem } from "./SummonSystem.js";
  *     Phase 1   updateUnitLifecycle
  *               -> abilities.afterLifecycle(tick)      spawn zap, death-bomb fuses
  *     Phase 2   targeting
- *               -> abilities.beforeMovement(tick)      dash start + flight
+ *               -> abilities.beforeMovement(tick)      rage status, dash start + flight
  *     Phase 3   movement (charge ramp runs inside the movement sim)
  *     Phase 3.5 targeting
  *               -> abilities.beforeCombat(tick)        spirit leaps
- *     Phase 4   combat (charge bonus via ctx.resolveAttackHitDamage)
+ *     Phase 4   combat (charge bonus via ctx.resolveAttackHitDamage,
+ *               rage hit speed via ctx.attackSpeedMultiplier)
+ *               -> abilities.afterCombat(tick)         stealth hide / reveal
  *     Phase 5b  status effects (stun decay)
  *               -> abilities.afterStatusEffects(dt, tick)  burn/heal, i-frame + cooldown
  *                                                     decay, summons / spawner buildings
  *     Phase 6   cleanup dead units
- *               -> abilities.afterCleanup()            death bombs + death spawns
+ *               -> abilities.afterCleanup()            death bombs, death spawns, rage zones
  *
  * Seams used by the core layers:
  *  - onCrowdControl(unit): stun/knockback gate (i-frames refuse CC; a dash
  *    windup and the charge ramp are interrupted).
  *  - resolveAttackHitDamage(unit): melee hit damage incl. the charge bonus.
+ *  - attackSpeedMultiplier(unit): rage hit speed (swing + gap shrink).
  *  - isInvulnerable / isUntargetable: damage + target-selection guards.
  */
 export class AbilityRegistry {
@@ -49,8 +54,11 @@ export class AbilityRegistry {
   readonly deathBomb: DeathBombSystem;
   readonly spawnDamage: SpawnDamageSystem;
   readonly summon: SummonSystem;
+  readonly stealth: StealthSystem;
+  readonly rage: RageSystem;
 
-  private readonly children: ChildUnitSpawner;
+  /** Child unit seam (catalog stats), shared with the unit-drop spell (Spells/DeployUnitsSpell). */
+  readonly children: ChildUnitSpawner;
 
   /** Deaths already handled (a corpse stays in the sim for a few ticks). */
   private readonly processedDeaths = new WeakSet<UnitRuntime>();
@@ -69,6 +77,8 @@ export class AbilityRegistry {
     this.deathBomb = new DeathBombSystem(ctx, deps, this.area);
     this.spawnDamage = new SpawnDamageSystem(ctx, deps, this.area);
     this.summon = new SummonSystem(ctx, deps, this.children);
+    this.stealth = new StealthSystem(ctx);
+    this.rage = new RageSystem(ctx);
   }
 
   /**
@@ -83,20 +93,32 @@ export class AbilityRegistry {
   // Phase slots
   // -------------------------------------------------------------------------
 
+  /** Spawn hook (BattleSimulation.spawnUnit): a stealth body starts hidden. */
+  onUnitSpawned(unit: UnitRuntime): void {
+    if (!unit.stats.abilities) return;
+    this.stealth.onSpawned(unit);
+  }
+
   /** Phase 1 (after deploy/lifetime): deploy zaps + death-bomb fuses. */
   afterLifecycle(currentTick: number): void {
     this.spawnDamage.update(currentTick);
     this.deathBomb.update(currentTick);
   }
 
-  /** Phase 2.9 (after targeting, before movement): dash start + flight. */
+  /** Phase 2.9 (after targeting, before movement): rage status, then dash start + flight. */
   beforeMovement(currentTick: number): void {
+    this.rage.update(currentTick);
     this.dash.update(currentTick);
   }
 
   /** Phase 3.6 (after the post-movement targeting, before combat): spirit leaps. */
   beforeCombat(currentTick: number): void {
     this.spirits.update(currentTick);
+  }
+
+  /** Phase 4.95 (after combat, swings of this tick started): stealth hide / reveal. */
+  afterCombat(currentTick: number): void {
+    this.stealth.update(currentTick);
   }
 
   /**
@@ -122,8 +144,8 @@ export class AbilityRegistry {
 
   /**
    * Phase 6 (after the dead-unit cleanup): every unit that died since the
-   * last call drops its death bomb and death-spawns its children, exactly
-   * once, in Map insertion order.
+   * last call drops its death bomb, death-spawns its children and drops its
+   * rage zone, exactly once, in Map insertion order.
    */
   afterCleanup(): void {
     let dead: UnitRuntime[] | null = null;
@@ -141,6 +163,7 @@ export class AbilityRegistry {
       unit.abilityMotionLock = false;
       this.deathBomb.onUnitDied(unit);
       this.deathSpawn.onUnitDied(unit);
+      this.rage.onUnitDied(unit);
     }
   }
 
@@ -178,6 +201,11 @@ export class AbilityRegistry {
         tick: this.ctx.currentTick,
       });
     });
+  }
+
+  /** Hit-speed multiplier of `unit` right now (rage; 1 = normal). */
+  attackSpeedMultiplier(unit: UnitRuntime): number {
+    return RageSystem.attackSpeedMultiplierOf(unit);
   }
 
   isInvulnerable(unit: UnitRuntime): boolean {

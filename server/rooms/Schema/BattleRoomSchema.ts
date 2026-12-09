@@ -262,6 +262,22 @@ export class UnitViewState extends Schema {
   /** Pop-up building (Buildings/HiddenBuildingSystem): 0 = surfaced, 1 = hidden, 2 = rising, 3 = sinking. */
   @type("uint8")
   hiddenPhase: number = 0;
+
+  // ---- Status phases (Abilities/*). APPEND-ONLY: C# Type ids 35, 36. ----
+
+  /** Stealth (Abilities/StealthSystem): 0 = visible / no stealth, 1 = hidden (enemies cannot target it). */
+  @type("uint8")
+  stealthPhase: number = 0;
+
+  /** Rage (Abilities/RageSystem): 0 = none, 1 = raged (faster move and attack). */
+  @type("uint8")
+  ragePhase: number = 0;
+
+  // ---- Spell statuses (Spells/*). APPEND-ONLY: C# Type id 37. ----
+
+  /** Freeze look (Spells/SpellFreezeStatus): 0 = none, 1 = the spell stun is drawn as ice. */
+  @type("uint8")
+  frozenPhase: number = 0;
 }
 
 // ============================================================================

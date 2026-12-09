@@ -53,6 +53,12 @@ export interface DamageSource {
   towerId?: string | null;
   /** Kind of blow. Defaults to "attack". */
   kind?: CombatHitKind;
+  /**
+   * Crown tower damage share (0..100) of the dealer when `attacker` is gone
+   * (a projectile carries its shooter's). Absent = read from `attacker`, else 100.
+   * See Combat/CrownTowerDamage.
+   */
+  crownTowerDamagePercent?: number;
 }
 
 /**

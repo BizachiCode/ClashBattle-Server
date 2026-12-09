@@ -116,7 +116,9 @@ export class AttackPhaseController {
     const nowSeconds = this.ctx.elapsedSeconds;
     const currentTick = this.ctx.currentTick;
 
-    const animDuration = Math.max(0, unit.stats.attackAnimationDurationSeconds ?? 0);
+    // Rage (Abilities/RageSystem) shortens the whole swing.
+    const animDuration =
+      Math.max(0, unit.stats.attackAnimationDurationSeconds ?? 0) / this.attackSpeedOf(unit);
     const hitFraction = this.resolveHitFraction(unit, isFirstHitOnTarget);
 
     // Compute windup/recover from the animation duration.
@@ -297,10 +299,11 @@ export class AttackPhaseController {
     // retention range decides between the next swing and resuming the chase.
     unit.swingCommitLocked = false;
 
-    // Reset for the next swing; consume the configured cooldown gap (if any).
+    // Reset for the next swing; consume the configured cooldown gap (if any),
+    // shortened by the rage hit speed like the swing itself.
     const animDuration = Math.max(0, unit.stats.attackAnimationDurationSeconds ?? 0);
     const cooldown = Math.max(0.01, unit.stats.attackCooldownSeconds);
-    const gap = Math.max(0, cooldown - animDuration);
+    const gap = Math.max(0, cooldown - animDuration) / this.attackSpeedOf(unit);
 
     unit.attackPhase = AttackPhase.Idle;
     unit.attackPhaseStartTick = 0;
@@ -368,7 +371,7 @@ export class AttackPhaseController {
   private chargeCutSwingCooldown(unit: UnitRuntime): void {
     const animDuration = Math.max(0, unit.stats.attackAnimationDurationSeconds ?? 0);
     const cooldown = Math.max(0.01, unit.stats.attackCooldownSeconds);
-    const gap = Math.max(0, cooldown - animDuration);
+    const gap = Math.max(0, cooldown - animDuration) / this.attackSpeedOf(unit);
     const phaseTicksLeft = Math.max(0, (unit.attackPhaseEndTick ?? 0) - this.ctx.currentTick);
     const remaining = gap + phaseTicksLeft / this.ctx.tickRate;
 
@@ -378,6 +381,12 @@ export class AttackPhaseController {
       this.ctx.currentTick + Math.max(1, Math.ceil(remaining * this.ctx.tickRate));
     unit.lastAttackAtSeconds = this.ctx.elapsedSeconds;
     unit.attackCooldownEndAtSeconds = this.ctx.elapsedSeconds + remaining;
+  }
+
+  /** Hit-speed multiplier through the context seam: rage (> 1) x zone slow (< 1). */
+  private attackSpeedOf(unit: UnitRuntime): number {
+    const m = this.ctx.attackSpeedMultiplier?.(unit) ?? 1;
+    return Number.isFinite(m) && m > 0 ? Math.max(0.05, m) : 1;
   }
 
   private resolveHitFraction(unit: UnitRuntime, isFirstHit: boolean): number {

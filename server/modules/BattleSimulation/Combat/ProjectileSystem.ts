@@ -10,6 +10,7 @@ import { BattleSimulationContext } from "./BattleSimulationContext.js";
 import { DamageResolver } from "./DamageResolver.js";
 import { ResolvedTarget } from "./CombatTypes.js";
 import { DamageSource } from "./CombatFeedback.js";
+import { crownTowerDamagePercentOf } from "./CrownTowerDamage.js";
 import { SplashResolver } from "./SplashDamage.js";
 
 interface ImpactEnemy {
@@ -84,6 +85,8 @@ export class ProjectileSystem {
       currentX: attackerPos.x,
       currentY: attackerPos.y,
       speedCellsPerSecond: speed,
+      // Crown tower share of the shooter (Combat/CrownTowerDamage), kept past its death.
+      crownTowerDamagePercent: crownTowerDamagePercentOf(unit.stats),
     };
 
     this.ctx.projectiles.set(id, projectile);
@@ -252,6 +255,7 @@ export class ProjectileSystem {
       attacker: shooter,
       attackerRuntimeId: projectile.sourceUnitId ?? 0,
       kind: "projectile",
+      crownTowerDamagePercent: projectile.crownTowerDamagePercent,
     };
 
     for (const e of enemies) {

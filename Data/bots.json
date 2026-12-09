@@ -124,7 +124,7 @@
         {
             "arenaId": "arena_2",
             "minTrophies": 300,
-            "maxTrophies": 600,
+            "maxTrophies": 599,
             "bots": [
                 {
                     "nickname": "x_Joseph",
@@ -237,6 +237,369 @@
                         {
                             "unitId": "unit_skeleton_army",
                             "level": 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "arenaId": "arena_3",
+            "minTrophies": 600,
+            "maxTrophies": 899,
+            "bots": [
+                {
+                    "nickname": "Frostbite_K",
+                    "personality": "Balanced",
+                    "deck": [
+                        {
+                            "unitId": "unit_knight",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_archer",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_fireball",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_zap",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_pirate_captain",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_sea_bard",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_frost_nova",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_tesla",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "nickname": "PeakRunner",
+                    "personality": "Aggressive",
+                    "deck": [
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_hammerhead",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_phantom_corsair",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_powder_skulls",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_arrow_rain",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_log",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_whirlpool",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_bandit",
+                            "level": 3
+                        }
+                    ]
+                },
+                {
+                    "nickname": "IceWall",
+                    "personality": "Defensive",
+                    "deck": [
+                        {
+                            "unitId": "unit_wizard",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_skeleton_giant",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_cannon",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_bloater",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_sharpshooter",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_zap",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_toxic_cloud",
+                            "level": 3
+                        },
+                        {
+                            "unitId": "unit_skeleton_army",
+                            "level": 3
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "arenaId": "arena_4",
+            "minTrophies": 900,
+            "maxTrophies": 1199,
+            "bots": [
+                {
+                    "nickname": "Sandviper",
+                    "personality": "Balanced",
+                    "deck": [
+                        {
+                            "unitId": "unit_land_shark",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_cutthroat",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_gunner_sam",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_pirate_barrel",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_fireball",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_war_drums",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_inferno_tower",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_skeleton",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "nickname": "MirageX",
+                    "personality": "Aggressive",
+                    "deck": [
+                        {
+                            "unitId": "unit_slugger",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_hammerhead",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_bees",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_powder_keg",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_zap",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_reef_raider",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_pug_pack",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_log",
+                            "level": 4
+                        }
+                    ]
+                },
+                {
+                    "nickname": "Dune_Warden",
+                    "personality": "Defensive",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton_mage",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_elixir_collector",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_brute",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_axe_matt",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_arrow_rain",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_frost_nova",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_graveyard",
+                            "level": 4
+                        },
+                        {
+                            "unitId": "unit_hunter",
+                            "level": 4
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "arenaId": "arena_5",
+            "minTrophies": 1200,
+            "maxTrophies": 1499,
+            "bots": [
+                {
+                    "nickname": "Ashborn",
+                    "personality": "Balanced",
+                    "deck": [
+                        {
+                            "unitId": "unit_kraken_tentacle",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_thunderstrike",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_phantom_corsair",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_zombie_horde",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_bloater",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_fireball",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_sea_bard",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_crawlers",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "nickname": "MagmaFist",
+                    "personality": "Aggressive",
+                    "deck": [
+                        {
+                            "unitId": "unit_slugger",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_land_shark",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_powder_skulls",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_war_drums",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_watchdog",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_zap",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_barbarian",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_pirate_barrel",
+                            "level": 5
+                        }
+                    ]
+                },
+                {
+                    "nickname": "Cinder_Guard",
+                    "personality": "Defensive",
+                    "deck": [
+                        {
+                            "unitId": "unit_skeleton_hunter",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_tesla",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_toxic_cloud",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_powder_keg",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_knight",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_wizard",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_log",
+                            "level": 5
+                        },
+                        {
+                            "unitId": "unit_whirlpool",
+                            "level": 5
                         }
                     ]
                 }
